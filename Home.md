@@ -94,6 +94,10 @@
     <li><code>table|nom|.sea(param)</code> : affiche le tableau complet (<code>param</code> peut être 0 ou 1, 1 pas de retour ligne, 0 retour ligne)</li>
     <br>
     <li>avancée : les index peuvent être multiples car on peu imbriqué des tableaux dans des tableaux :</li>
+    <li>les index peuvent donc ce collé entre eux : <code>[index1][index2]</code></li>
+    <li>exemple 1: <code>[[[{table|multi|=[[1;2;[[3;4;[[5;6;7;8;9]]]];10]]}{print(table|multi|[1])}{print(table|multi|[2])}{print(table|multi|[3][1])}{print(table|multi|[3][2])}{print(table|multi|[3][3][1])}{print(table|multi|[3][3][2])}{print(table|multi|[3][3][3])}{print(table|multi|[3][3][4])}{print(table|multi|[3][3][5])}{print(table|multi|[4])}]]]</code> affiche 1 jusqu'à 10</li>
+    <li>exemple 2: <code>[[[{table|multi|=[[1;2;[[3;4;[[5;6;7;8;9]]]];10]]}{print(table|multi|.len())}{print(table|multi|.len([3]))}{print(table|multi|.len([3][3]))}]]]</code>affiche 4 3 et 5 (! actuellement un erreur est lors d'une triple table sur .len([3][3]) mais pour exemple)</li>
+  <li>exemple 3: <code>[[[{table|multi|=[[1;2;[[3;4;[[5;6;7;8;9]]]];10]]}{table|multi|.del([4])}{table|multi|.sea()}{table|multi|.del([3][3][5])}{table|multi|.sea()}{table|multi|.del([3][3][4])}{table|multi|.sea()}{table|multi|.del([3][3][3])}{table|multi|.sea()}{table|multi|.del([3][3][2])}{table|multi|.sea()}{table|multi|.del([3][3][1])}{table|multi|.sea()}{table|multi|.del([3][3])}{table|multi|.sea()}{table|multi|.del([3][2])}{table|multi|.sea()}{table|multi|.del([3][1])}{table|multi|.sea()}{table|multi|.del([3])}{table|multi|.sea()}{table|multi|.del([2])}{table|multi|.sea()}{table|multi|.del([1])}{table|multi|.sea()}]]]</code> détruit toute la table progressivement</li>
   </ul>
 
   <h2>Autres fonctions utiles</h2>
