@@ -33,7 +33,9 @@
 
   <h2>Gestion de variables</h2>
   <ul>
-    <li><code>var|nom|=valeur</code> : crée ou modifie une variable</li>
+    <h3>(<code>nom</code> est le nom de la variable choisi)<h3>
+    <li><code>var|nom|=valeur</code> : crée ou modifie une variable, elle peut être de texte grâce à "" ou numérique</li>
+    <li><code>var|nom|=++</code> ajoute 1 à la variable <code>nom</code> et <code>var|nom|=--</code> retire 1 à la variable <code>nom</code></li> 
     <li><code>var|nom|</code> : rappelle la variable</li>
     <li><code>var_list()</code> : liste des variables</li>
     <li><code>var_suppr(nom)</code> : supprime une variable</li>
@@ -44,10 +46,26 @@
   <h2>Temps et date</h2>
   <ul>
     <li><code>time()</code> : heure, minute, seconde</li>
-    <li><code>time('h'/'m'/'s'/'ms')</code> : heure, minute, seconde, milliseconde</li>
-    <li><code>date</code> : date complète</li>
-    <li><code>day</code> : jour de la semaine</li>
-    <li><code>num_day()</code> : numéro du jour</li>
+    <li><code>time(param)</code> : <code>param</code> peut être <code>h</code>=heure, <code>m</code>=minute, <code>s</code>=seconde, <code>ms</code>=milliseconde, <code>date</code>=date complète, <code>day</code>=numéro du jour dans le mois</li>
+    <li><code>num_day()</code> : numéro du jour de la semaine de 1 à 7</li>
+  </ul>
+
+  <h2>Contrôle de programme</h2>
+  <ul>
+    <li><code>[[[ ]]]</code> : délimite un programme composé de bloc simple formé par <code>{</code> et finit par <code>}</code></li>
+    <li><code>v1</code> et <code>v2</code> sont des valeurs numériques. <code>condition</code> est un signe d'évaluation, il peut être <code>?=</code> = , <code>!=</code>, <code><=</code>, <code>>=</code>, <code><</code> ou <code>></code>.</li>
+    <li><code>if||v1||condition||v2||</code> est une condition de script il se trouve dans un bloc et inclus des blocs interne <code>{}</code> qui seront exécuté ou non en fonction de la condition</li>
+    <li><code>||else||</code> : condition alternative incluse dans le bloc if</li>
+    <li>info : <code>if</code> peut être remplacé par <code>si</code> et <code>else</code> par <code>sinon</code></li>
+    <li>info avancé : <code>if||v1||condition||v2||</code> peut inclure une case <code>[[nbloc]]</code> avec <code>nbloc</code> la valeur du nombre de bloc à exécuté si la condition est vrai et est prioritaire par rapport à <code>||else||</code> et plus rapide</li>
+    <li>exemple de condition simple : <code>[[[{var|a|=1}{if||var|a|||?=||1||{print("a est égal à 1")}||else||{print("a n'est pas égal à 1")}{print("ok")}}]]]</code></li>
+    <li>exemple de condition avancée : <code>[[[{var|a|=1}{if||var|a|||?=||1||[[1]]{print("a est égal à 1")}{print("a n'est pas égal à 1")}{print("ok")}}]]]</code></li>
+    <li><code>n</code> est une valeur numérique</li>
+    <li><code>repeat||n||</code> : boucle répétée un nombre de fois indiqué, <code>n</code> peut être <code>endless</code> ou <code>infini</code> pour dire que la boucle sera répété indéfiniment ! inclure une sortie avec <code>break()</code> ou <code>exit</code></li>
+    <li>exemple de boucle classique: <code>[[[{var|rr|=10}{repeat||var|rr|+1||{print("hello !")}}]]]</code> va afficher <code>hello !</code> 11 fois (var rr est à 10, +1=11)</li>
+    <li>exemple de boucle infini (pas infini) : <code></code></li>
+    <li><code>exit</code> : quitte le programme</li>
+    <li><code>break(n)</code>, <code>pause(n)</code> : arrêt de boucle</li>
   </ul>
 
   <h2>Affichage</h2>
@@ -56,16 +74,6 @@
     <li><code>output_input(true/false)</code> : active/désactive l'affichage de l'entrée utilisateur</li>
     <li><code>{###sortie_affiche:pasdevirgule###}</code> : supprime les virgules dans les affichages</li>
     <li><code>{###sortie_affiche:[/n]###}</code> : saut de ligne automatique</li>
-  </ul>
-
-  <h2>Contrôle de programme</h2>
-  <ul>
-    <li><code>[[[ ]]]</code> : délimite un programme</li>
-    <li><code>{if||v1||condition||v2||{}}</code> : condition</li>
-    <li><code>||else||</code> : condition alternative</li>
-    <li><code>{repeat||n||{}}</code> : boucle répétée</li>
-    <li><code>{exit}</code> : quitte le programme</li>
-    <li><code>break(n)</code>, <code>pause(n)</code> : arrêt de boucle</li>
   </ul>
 
   <h2>Tableaux (tables)</h2>
@@ -108,6 +116,6 @@
 
   <h2>Paramètres système</h2>
   <ul>
-    <li>Modifiables via le fichier <code>fr-simplecode.conf</code></li>
+    <li>Modifiables via le fichier <code>fr-simplecode.conf</code> avec la commande <code>CONF</code></li>
     <li>Exemples : <code>###sortie_erreur:true###</code>, <code>###stop_script_erreur:false###</code>, etc.</li>
   </ul>
