@@ -62,30 +62,38 @@
     <li>exemple de condition avancée : <code>[[[{var|a|=1}{if||var|a|||?=||1||[[1]]{print("a est égal à 1")}{print("a n'est pas égal à 1")}{print("ok")}}]]]</code></li>
     <li><code>n</code> est une valeur numérique</li>
     <li><code>repeat||n||</code> : boucle répétée un nombre de fois indiqué, <code>n</code> peut être <code>endless</code> ou <code>infini</code> pour dire que la boucle sera répété indéfiniment ! inclure une sortie avec <code>break()</code> ou <code>exit</code></li>
-    <li>exemple de boucle classique: <code>[[[{var|rr|=10}{repeat||var|rr|+1||{print("hello !")}}]]]</code> va afficher <code>hello !</code> 11 fois (var rr est à 10, +1=11)</li>
-    <li>exemple de boucle infini (pas infini) : <code></code></li>
+    <li>exemple de boucle classique: <code>[[[{var|rr|=10}{repeat||var|rr|+1||{print("hello !")}}{print("fin")}]]]</code> va afficher <code>hello !</code> 11 fois (var rr est à 10, +1=11) puis <code>fin</code></li>
+    <li>exemple de boucle infini (pas infini) : <code>[[[{var|c|=0}{repeat||endless||{print("Hello ! ("var|c|+1")")}{if||var|c|||?=||10||{break(1)}||else||{var|c|=++}}}{print("fin")}]]]</code> va afficher <code>hello ! (1...)</code> puis fin la 12 ème fois</li>
     <li><code>exit</code> : quitte le programme</li>
-    <li><code>break(n)</code>, <code>pause(n)</code> : arrêt de boucle</li>
+    <li><code>break(n)</code>, <code>pause(n)</code> : arrêt de boucle, <code>n</code> est le nombre d'arrêt de boucle, ! il compte les if aussi si pas en boucle infini !</li>
+    <br>
+    <li>les bloc de script peuvent être affiché lors de l'exécution grâce à : <code>###sortie:tout###</code>, <code>###sortie:all###</code> ou <code>###output:all###</code></li>
+    <li>pour ne plus les affichés lors de l'exécution : <code>###sortie:normale###</code>, <code>###sortie:classique###</code> ou <code>###output:normal###</code></li>
   </ul>
 
   <h2>Affichage</h2>
   <ul>
-    <li><code>{print(argument)}</code> ou <code>{affiche(argument)}</code> : affiche une valeur ou un texte</li>
-    <li><code>output_input(true/false)</code> : active/désactive l'affichage de l'entrée utilisateur</li>
-    <li><code>{###sortie_affiche:pasdevirgule###}</code> : supprime les virgules dans les affichages</li>
-    <li><code>{###sortie_affiche:[/n]###}</code> : saut de ligne automatique</li>
+    <li><code>print(arg)</code> ou <code>affiche(arg)</code> : affiche une valeur ou un texte <code>arg</code>, si il est entre "..." pas évalué en nombre, sinon évalué. <code>[/n]</code> dans des "" sur print permet de faire un saut de ligne.</li>
+    <li><code>output_input(true/false)</code> : active/désactive l'affichage de la saisie de texte de l'utilisateur hors script lancé (soit <code>true</code> soit <code>false</code>)</li>
+    <li>peut aussi être en français : <code>sortir_entrée(vrai/faux)</code></li>
+    <li><code>###sortie_affiche:pasdevirgule###</code> ou <code>###output_print:notcomma###</code> : supprime les virgules dans les affichages print</li>
+    <li><code>###sortie_affiche:virgule###</code> ou <code>###output_print:comma###</code> : laisse les virgules dans les affichages print</li>
+    <li><code>###sortie_affiche:[/n]###</code> ou <code>###output_print:[/n]###</code> : saut de ligne automatique entre chaque print</li>
+    <li><code>###sortie_affiche:pasde[/n]###</code> ou <code>###output_print:not[/n]###</code> : ne fait pas de saut de ligne automatique entre chaque print</li>
   </ul>
 
   <h2>Tableaux (tables)</h2>
   <ul>
-    <li><code>table|nom|=[[val1;val2;...]]</code> : crée un tableau</li>
+    <li><code>table|nom|=[[val1;val2;...]]</code> : crée un tableau composé de valeur numérique (sauf si entouré de text())</li>
     <li><code>table|nom|[index]</code> : récupère une valeur</li>
     <li><code>table|nom|.add(val)</code> : ajoute une valeur</li>
     <li><code>table|nom|.edit(index)(val)</code> : modifie une valeur</li>
     <li><code>table|nom|.del(index)</code> : supprime une valeur</li>
     <li><code>table|nom|.len()</code> : longueur du tableau</li>
     <li><code>table_list()</code> : liste les tableaux</li>
-    <li><code>table|nom|.sea(1)</code> : affiche le tableau</li>
+    <li><code>table|nom|.sea(param)</code> : affiche le tableau complet (<code>param</code> peut être 0 ou 1, 1 pas de retour ligne, 0 retour ligne)</li>
+    <br>
+    <li>avancée : les index peuvent être multiples car on peu imbriqué des tableaux dans des tableaux :</li>
   </ul>
 
   <h2>Autres fonctions utiles</h2>
