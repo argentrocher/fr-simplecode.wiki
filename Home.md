@@ -1,9 +1,8 @@
 <h1>Bienvenue sur le wiki fr-simplecode !</h1>
 
+<img width="140" height="140" alt="frc" src="https://github.com/user-attachments/assets/21ca6589-60b2-4518-92fc-54bec67e5ad4" />
 
 <h3>fr-simplecode est un language de code informatique consu sur la base d'une interface de calculatrice (première version en c et python pour une interface tkinter sur le référenciel calculatrice-windows.exe : https://github.com/argentrocher/calculatrice-windows.exe sous le nom de principal_calculatrice.exe)</h3>
-
-<img width="142" height="154" alt="calcullogo" src="https://github.com/user-attachments/assets/a43b8844-1804-4935-a6b2-10611018558d" />
 
  <h3>dernière version de fr-simplecode0.3 inclu : </h3>
 
@@ -139,3 +138,5 @@
    <li>la fonction <code>info</code> contient toute la doc de manière différente et montre d'autre choix non expliqué ici, et peut varier en fonction de vôtre version exacte</li>
    <li>utiliser <code>licence</code> pour avoir la licence de fr-simplecode</li>
   </ul>
+<h2>merci d'avoir choisi fr-simplecode</h2>
+<img width="142" height="154" alt="calcullogo" src="https://github.com/user-attachments/assets/a43b8844-1804-4935-a6b2-10611018558d" />
