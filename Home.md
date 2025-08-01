@@ -13,6 +13,7 @@
     <li><code>rep</code> : reprend le résultat précédent</li>
     <li><code>m</code> : sauvegarde le résultat précédent</li>
     <li><code>m+</code> : importe le résultat sauvegardé dans <code>rep</code></li>
+    <li><code>local(val)</code> et <code>inlocal()</code> est un buffer de mémoire locale (vive), <code>local(val)</code> stocke la valeur de <code>val</code> et <code>inlocal()</code> la remet dans <code>rep</code></li>
   </ul>
 
   <h2>Fonctions mathématiques</h2>
@@ -85,49 +86,56 @@
   <h2>Tableaux (tables)</h2>
   <ul>
     <li><code>table|nom|=[[val1;val2;...]]</code> : crée un tableau composé de valeur numérique (sauf si entouré de text())</li>
-    <li><code>table|nom|[index]</code> : récupère une valeur</li>
-    <li><code>table|nom|.add(val)</code> : ajoute une valeur</li>
-    <li><code>table|nom|.edit(index)(val)</code> : modifie une valeur</li>
-    <li><code>table|nom|.del(index)</code> : supprime une valeur</li>
+    <li><code>table|nom|[index]</code> : récupère une valeur du tableau</li>
+    <li><code>table|nom|.add(val)</code> : ajoute une valeur au tableau</li>
+    <li><code>table|nom|.edit(index)(val)</code> : modifie une valeur du tableau</li>
+    <li><code>table|nom|.del(index)</code> : supprime une valeur du tableau</li>
     <li><code>table|nom|.len()</code> : longueur du tableau</li>
-    <li><code>table_list()</code> : liste les tableaux</li>
+    <li><code>table_list()</code> : liste les tableaux existants</li>
+    <li><code>table|nom|=suppr()</code> : supprime le tableau</li>
+    <li><code>table|nom|=join(table|nom|;table|nom|)</code> : rassemble 2 tableau déjà existant en 1 seul</li>
     <li><code>table|nom|.sea(param)</code> : affiche le tableau complet (<code>param</code> peut être 0 ou 1, 1 pas de retour ligne, 0 retour ligne)</li>
     <br>
-    <li>avancée : les index peuvent être multiples car on peu imbriqué des tableaux dans des tableaux :</li>
+    <li>avancée : les index peuvent être multiples car on peu imbriqué des tableaux dans des tableaux (! ne pas dépassé 3 tableaux imbriqués les uns dans les autres sinon risque d'erreur):</li>
     <li>les index peuvent donc ce collé entre eux : <code>[index1][index2]</code></li>
     <li>exemple 1: <code>[[[{table|multi|=[[1;2;[[3;4;[[5;6;7;8;9]]]];10]]}{print(table|multi|[1])}{print(table|multi|[2])}{print(table|multi|[3][1])}{print(table|multi|[3][2])}{print(table|multi|[3][3][1])}{print(table|multi|[3][3][2])}{print(table|multi|[3][3][3])}{print(table|multi|[3][3][4])}{print(table|multi|[3][3][5])}{print(table|multi|[4])}]]]</code> affiche 1 jusqu'à 10</li>
-    <li>exemple 2: <code>[[[{table|multi|=[[1;2;[[3;4;[[5;6;7;8;9]]]];10]]}{print(table|multi|.len())}{print(table|multi|.len([3]))}{print(table|multi|.len([3][3]))}]]]</code>affiche 4 3 et 5 (! actuellement un erreur est lors d'une triple table sur .len([3][3]) mais pour exemple)</li>
+    <li>exemple 2: <code>[[[{table|multi|=[[1;2;[[3;4;[[5;6;7;8;9]]]];10]]}{print(table|multi|.len())}{print(table|multi|.len([3]))}{print(table|multi|.len([3][3]))}]]]</code>affiche 4 3 et 5</li>
   <li>exemple 3: <code>[[[{table|multi|=[[1;2;[[3;4;[[5;6;7;8;9]]]];10]]}{table|multi|.del([4])}{table|multi|.sea()}{table|multi|.del([3][3][5])}{table|multi|.sea()}{table|multi|.del([3][3][4])}{table|multi|.sea()}{table|multi|.del([3][3][3])}{table|multi|.sea()}{table|multi|.del([3][3][2])}{table|multi|.sea()}{table|multi|.del([3][3][1])}{table|multi|.sea()}{table|multi|.del([3][3])}{table|multi|.sea()}{table|multi|.del([3][2])}{table|multi|.sea()}{table|multi|.del([3][1])}{table|multi|.sea()}{table|multi|.del([3])}{table|multi|.sea()}{table|multi|.del([2])}{table|multi|.sea()}{table|multi|.del([1])}{table|multi|.sea()}]]]</code> détruit toute la table progressivement</li>
   </ul>
 
   <h2>Autres fonctions utiles</h2>
   <ul>
-    <li><code>prompt(arg)</code> : affiche un message et attend une entrée</li>
-    <li><code>execute()</code> : exécute une commande système</li>
-    <li><code>local(valeur)</code> / <code>inlocal()</code> : mémoire locale (vive)</li>
-    <li><code>speak(arg)</code> / <code>parle(arg)</code> : synthèse vocale</li>
-    <li><code>screen_size(x/y)</code> : taille de l'écran</li>
-    <li><code>sleep(ms)</code> : pause en millisecondes</li>
-    <li><code>threading(script)</code>, <code>close_threading()</code> : exécution parallèle</li>
+    <li><code>prompt(arg)</code> : affiche un message comme un print sur <code>arg</code> et attend une entrée qui remplacera <code>prompt(arg)</code> par la valeur de l'utilisateur</li>
+    <li><code>execute(arg)</code> : exécute une commande système sur le cmd sur <code>arg</code> (! depuis la 0.3, certaines commandes sont volontairement bloqué)</li>
+    <li><code>speak(arg)</code> / <code>parle(arg)</code> : synthèse vocale sur <code>arg</code> comme un print (pas de <code>[/n]</code>)</li>
+    <li><code>screen_size(x)</code> et <code>screen_size(y)</code> : taille de vôtre écran en <code>x</code> pixels et <code>y</code> pixels</li>
+    <li><code>sleep(val)</code> : pause en millisecondes sur <code>val</code></li>
+    <li><code>threading(script)</code>, <code>close_threading()</code> : exécution parallèle, <code>script</code> est un programme sous la forme habituelle <code>[[[ ]]]</code> et <code>close_threading()</code> ferme tout les programmes parallèles en cour d'exécution</li>
   </ul>
 
   <h2>DLL</h2>
   <ul>
-    <li><code>dll|nom|[fonction(arg)]</code> : exécute une fonction DLL</li>
-    <li><code>define_dll(nom)(chemin)</code> : définit le chemin de la DLL</li>
-    <li><code>free_dll()</code> : libère les buffers</li>
-    <li>Analyse d'arguments avec <code>###dll_arg_analysis:true/false###</code></li>
+    <li><code>dll|nom|[fonction(arg)]</code> : exécute une fonction DLL de <code>nom</code> qui est un chemin ou déjà définit, <code>fonction</code> est le nom de la fonction sur la dll à exécuter (const char avec un arg en char), <code>arg</code> est l'argument unique en char passé à la dll</li>
+    <li><code>define_dll(nom)(chemin)</code> : définit le chemin de la DLL en <code>nom</code> avec un chemin de dll  valide sur <code>chemin</code></li>
+    <li><code>free_dll()</code> : libère les buffers contenant les dll (pour des dll qui exécute des threads ! <code>__declspec(dllexport) volatile int frc_interrupted_dll = 0;</code> passe à <code>1</code> 200ms avant que la dll soit libéré sinon fr-simplecode plante)</li>
+    <li>Analyse les arguments de la dll comme les print avec <code>###dll_arg_analysis:true###</code> sinon <code>###dll_arg_analysis:false###</code> laisse les arguments brut passé sans évaluations à la dll</li>
   </ul>
 
   <h2>Texte</h2>
   <ul>
-    <li><code>text(arg)</code>, <code>num(arg)</code> : typage explicite</li>
-    <li><code>text_replace("chaîne";"recherche";"remplace")</code> : remplacement de texte</li>
-    <li><code>text_eval("arg1";op;"arg2")</code> : comparaison texte</li>
+    <li><code>text(arg)</code>, <code>num(arg)</code> : typage explicite sur <code>arg</code (pour les table, pas besoin de guillemet pour le texte, utilisé <code>text()</code> dans les [[;]])></li>
+    <li><code>text_replace("chaîne";"recherche";"remplace")</code> : remplacement de texte de <code>chaîne</code> qui est le texte global sur lequel <code>recherche</code> sera remplacé par <code>remplace</code></li>
+    <li><code>text_eval("arg1";op;"arg2")</code> : comparaison texte avec <code>arg1</code> le texte principal et <code>arg2</code> le texte de comparaison<br>
+    <code>op</code> est le type de recherche, il peut être <code>?=</code> =, <code>!=</code> !=, <code>/=</code> commence par, <code>\=</code> fini par, <code>#=</code> contient, et <code>!#=</code> ne contient pas, la fonction <code>text_eval("arg1";op;"arg2")</code> renvoie alors <code>1</code> ou <code>0</code> si vrai ou faux</li>
   </ul>
 
   <h2>Paramètres système</h2>
   <ul>
     <li>Modifiables via le fichier <code>fr-simplecode.conf</code> avec la commande <code>CONF</code></li>
     <li>Exemples : <code>###sortie_erreur:true###</code>, <code>###stop_script_erreur:false###</code>, etc.</li>
+  </ul>
+  <h2>Autre info</h2>
+  <ul>
+   <li>la fonction <code>info</code> contient toute la doc de manière différente et montre d'autre choix non expliqué ici, et peut varier en fonction de vôtre version exacte</li>
+   <li>utiliser <code>licence</code> pour avoir la licence de fr-simplecode</li>
   </ul>
