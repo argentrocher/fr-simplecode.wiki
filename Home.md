@@ -2,7 +2,7 @@
 
 <img width="140" height="140" alt="frc" src="https://github.com/user-attachments/assets/21ca6589-60b2-4518-92fc-54bec67e5ad4" />
 
-<h3>fr-simplecode est un language de code informatique consu sur la base d'une interface de calculatrice (première version en c et python pour une interface tkinter sur le référenciel calculatrice-windows.exe : https://github.com/argentrocher/calculatrice-windows.exe sous le nom de principal_calculatrice.exe)</h3>
+<h3>fr-simplecode est un language de code informatique consu sur la base d'une interface de calculatrice (première version en c et python pour une interface tkinter sur le référenciel calculatrice-windows.exe : <a href="https://github.com/argentrocher/calculatrice-windows.exe">https://github.com/argentrocher/calculatrice-windows.exe</a> sous le nom de principal_calculatrice.exe)</h3>
 
  <h3>dernière version de fr-simplecode0.3 inclu : </h3>
 
