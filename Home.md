@@ -102,6 +102,14 @@
   <li>exemple 3: <code>[[[{table|multi|=[[1;2;[[3;4;[[5;6;7;8;9]]]];10]]}{table|multi|.del([4])}{table|multi|.sea()}{table|multi|.del([3][3][5])}{table|multi|.sea()}{table|multi|.del([3][3][4])}{table|multi|.sea()}{table|multi|.del([3][3][3])}{table|multi|.sea()}{table|multi|.del([3][3][2])}{table|multi|.sea()}{table|multi|.del([3][3][1])}{table|multi|.sea()}{table|multi|.del([3][3])}{table|multi|.sea()}{table|multi|.del([3][2])}{table|multi|.sea()}{table|multi|.del([3][1])}{table|multi|.sea()}{table|multi|.del([3])}{table|multi|.sea()}{table|multi|.del([2])}{table|multi|.sea()}{table|multi|.del([1])}{table|multi|.sea()}]]]</code> détruit toute la table progressivement</li>
   </ul>
 
+  <h2>Variables (var et var_local)</h2>
+  <ul>
+    <li><code>var|nom|=value</code> est une variable global (stocker dans un fichier donc permanent), <code>nom</code> est le nom de la variable, <code>value</code> est la valeurs que l'on lui donne, si elle est entre <code>" "</code> elle sera en texte, sinon, elle sera numérique</li>
+    <li><code>var|nom|</code> sans égale récupère la valeur sur <code>nom</code> de la variable globale</li>
+    <li><code>var|nom|=++</code> et <code>var|nom|=--</code> permettent d'incrémenté la variable de + ou - 1 par rapport à sa valeur précédente</li>
+    <li><code>var_local|nom|</code> fonctionne exactement pareil que <code>var|nom|</code> hormis qu'elle est locale, donc dans des script (avec <code>use_script</code> voir plus loin) elle peut être réassigné différemment</li>
+  </ul>
+
   <h2>Autres fonctions utiles</h2>
   <ul>
     <li><code>prompt(arg)</code> : affiche un message comme un print sur <code>arg</code> et attend une entrée qui remplacera <code>prompt(arg)</code> par la valeur de l'utilisateur</li>
