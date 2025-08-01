@@ -114,7 +114,7 @@
 
   <h2>Exécution de script</h2>
   <ul>
-    <li><code>use_script(chemin;input)[scriptname]</code> permet d'exécuté un fichier .frc (ou .txt, c'est du texte) les scripts doivent commencé par <code>#vôtrenomdescript[[[</code> et finir par <code>]]]</code><br><code>chemin</code> est l'emplacement de vôtre fichier, <code>input</code> (pas obligatoire) est récupérer par le script avec <code>[input]</code> n'importe où, <code>scriptname</code> (pas obligatoire mais ne pas écrire [] si pas utile et lancera le script <code>#init[[[</code>), si <code>scriptname</code> est <code>0</code> cela lance le script <code>#init[[[</code> aussi, sinon, cela lance le script qui à le même nom si il existe dans le fichier</li>
+    <li><code>use_script(chemin;input)[scriptname]</code> permet d'exécuté un fichier .frc (ou .txt, c'est du texte) les scripts doivent commencé par <code>#vôtrenomdescript[[[</code> et finir par <code>]]]</code><br><code>chemin</code> est l'emplacement de vôtre fichier, <code>input</code> (pas obligatoire) est récupéré par le script avec <code>[input]</code> n'importe où, <code>scriptname</code> (pas obligatoire mais ne pas écrire [] si pas utile et lancera le script <code>#init[[[</code>), si <code>scriptname</code> est <code>0</code> cela lance le script <code>#init[[[</code> aussi, sinon, cela lance le script qui à le même nom si il existe dans le fichier</li>
    <li>avec <code>use_script(chemin;input)[scriptname]</code> si vous souhaité lancé un script dans le même fichier, vous pouvez utilisé la <code>table|frc_use_script_path|[1]</code> qui contient le chemin du fichier</li>
   </ul>
   
