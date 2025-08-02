@@ -108,6 +108,16 @@
     <li><code>var|nom|</code> sans égale récupère la valeur sur <code>nom</code> de la variable globale</li>
     <li><code>var|nom|=++</code> et <code>var|nom|=--</code> permettent d'incrémenté la variable de + ou - 1 par rapport à sa valeur précédente</li>
     <li><code>var_local|nom|</code> fonctionne exactement pareil que <code>var|nom|</code> hormis qu'elle est locale, donc dans des script (avec <code>use_script</code> voir plus loin) elle peut être réassigné différemment</li>
+    <li><code>var_list()</code> affiche le contenu des variables du fichier var.txt (sur la console pas en script)</li>
+    <li><code>var_local_list()</code> affiche le contenu des variables de tout les environnements existants (sur la console pas en script)</li>
+    <li><code>var_suppr(nom)</code> supprime la variable <code>nom</code> du fichier var.txt (si elle existe)</li>
+    <li><code>var_local_suppr(nom)</code> supprime la variable <code>nom</code> dans l'environnement actuel (si elle existe)</li>
+    <br>
+    <li>spécification :</li>
+    <li><code>in_var(recherche)</code> (pour <b>var</b>) cherche dans le fichier var.txt <code>recherche</code> que se soit une valeur ou un nom de variable (recherche au sens propre directement dans le fichier sans traitement, écrire = avant ou après la recherche pour un nom ou une valeur), elle renvoie <code>1</code> si trouvé, sinon <code>0</code>.</li>
+    <li><code>var_local_env()</code> (pour <b>var_local</b>) affiche l'environnement dans lequel on se trouve au moment de l'exécution de la commande (pour débug avec affichage automatique uniquement)</li>
+    <li><code>clear_var_local_env()</code> et <code>efface_var_local_env()</code> (pour <b>var_local</b>) efface tout les environnements et variables autre que global (le principal est automatiquement global) si son exécution se fait dans global (sinon erreur)</li>
+    <li><code>free_var_local()</code> et <code>libère_var_local()</code> (pour <b>var_local</b>) efface toutes les variables de l'environnement actuel (mais pas l'environnement)</li>
   </ul>
 
   <h2>Autres fonctions utiles</h2>
