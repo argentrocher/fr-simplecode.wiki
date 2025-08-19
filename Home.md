@@ -147,10 +147,14 @@
 
   <h2>Texte</h2>
   <ul>
-    <li><code>text(arg)</code>, <code>num(arg)</code> : typage explicite sur <code>arg</code> (pour les table, pas besoin de guillemet pour le texte, utilisé <code>text()</code> dans les [[ ; ]]</code></li>
-    <li>les fonctions <code>text_replace()</code> et <code>text_cut()</code> si dessous ne fonctionne que depuis <code>text()</code> (ex: <code>[[[{print("text(text_replace("moi";"m";"t"))")}]]]</code> affiche <code>toi</code>) :</li>
+    <li><code>text(arg)</code>, <code>num(arg)</code> : typage explicite sur <code>arg</code> (pour les table, pas besoin de guillemet pour le texte, utilisé <code>text()</code> dans les [[ ; ]]</code> attention <code>text()</code> depuis la mise à jour, ne prend qu'un objet à éditer en texte à la fois et non plus, écrivé le pour chaque objet</li>
+    <li>ex de mise à jour de <code>text()</code> : <code>[[[{var_local|name|="text(prompt("rentre ton nom"))"}{var_local|surname|="text(prompt("rentre ton prenom"))"}{print("text(text_uppercase("nom : text(var_local|name|)")) text(text_lowercase("prénom : text(var_local|surname|)"))")}]]]</code></li>
+    <li>les fonctions <code>text_replace()</code>, <code>text_cut()</code>, <code>text_letter()</code>, <code>text_uppercase()</code> et <code>text_lowercase()</code> si dessous ne fonctionne que depuis <code>text()</code> (ex: <code>[[[{print("text(text_replace("moi";"m";"t"))")}]]]</code> affiche <code>toi</code>) :</li>
     <li><code>text_replace("chaîne";"recherche";"remplace")</code> : remplacement de texte de <code>chaîne</code> qui est le texte global sur lequel <code>recherche</code> sera remplacé par <code>remplace</code></li>
     <li><code>text_cut("arg";index1;index2)</code> : <code>arg</code> est la chaîne de caractère qui va être coupé, entre les positions : <code>index1</code> et <code>index2</code>, les index peuvent être positifs ou négatif, pour définir dans quelle sens on compte, du début ou de la fin de la chaîne, si il sont plus grand que </code>arg</code> ou null, message d'erreur. Le texte qui sera supprimé sera entre les deux index en position réel déduite.</li>
+    <li><code>text_letter("arg";index)</code> : <code>arg</code> est le texte dont on va récupérer la lettre (le charactère) pointé par <code>index</code> qui peut être positif ou négatif</li>
+    <li><code>text_uppercase("arg")</code> : <code>arg</code> est modifié est passe ses charactères minuscule en majuscule</li>
+    <li><code>text_lowercase("arg")</code> : <code>arg</code> est modifié est passe ses charactères majuscule en minuscule</li>
     <li><code>text_len("chaîne")</code> : renvoie la longueur de la <code>chaîne</code> qui est en argument</li>
     <li><code>text_eval("arg1";op;"arg2")</code> : comparaison texte avec <code>arg1</code> le texte principal et <code>arg2</code> le texte de comparaison<br>
     <code>op</code> est le type de recherche, il peut être <code>?=</code> =, <code>!=</code> !=, <code>/=</code> commence par, <code>\=</code> fini par, <code>#=</code> contient, et <code>!#=</code> ne contient pas, la fonction <code>text_eval("arg1";op;"arg2")</code> renvoie alors <code>1</code> ou <code>0</code> si vrai ou faux</li>
