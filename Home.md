@@ -53,6 +53,7 @@
   <h2>Contrôle de programme</h2>
   <ul>
     <li><code>[[[ ]]]</code> : délimite un programme composé de bloc simple formé par <code>{</code> et finit par <code>}</code></li>
+    <li><code>$//</code> puis <code>//$</code> permettent d'écrire des commentaires de façon sûr (car il est parfois possible d'écrire du texte sans qui ne provoque pas d'erreur)</li>
     <li><code>v1</code> et <code>v2</code> sont des valeurs numériques. <code>condition</code> est un signe d'évaluation, il peut être <code>?=</code> = , <code>!=</code>, <code><=</code>, <code>>=</code>, <code><</code> ou <code>></code>.</li>
     <li><code>if||v1||condition||v2||</code> est une condition de script il se trouve dans un bloc et inclus des blocs interne <code>{}</code> qui seront exécuté ou non en fonction de la condition</li>
     <li><code>||else||</code> : condition alternative incluse dans le bloc if</li>
