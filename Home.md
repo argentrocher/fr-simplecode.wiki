@@ -162,6 +162,8 @@
     <li><code>text_find("arg1";"arg2";index)</code> : cherche <code>arg2</code> dans <code>arg1</code> et cherche la position voulu par <code>index</code> qui définit dans <code>arg1</code> lequel on veut, la fonction renvoie en nombre la position du premier charactère voulu sinon 0 si il n'existe pas de <code>arg2</code> dans <code>arg1</code> ou pas assez de <code>arg2</code> dans <code>arg1</code> à cause de <code>index</code></li>
     <li><code>text_eval("arg1";op;"arg2")</code> : comparaison texte avec <code>arg1</code> le texte principal et <code>arg2</code> le texte de comparaison<br>
     <code>op</code> est le type de recherche, il peut être <code>?=</code> =, <code>!=</code> !=, <code>/=</code> commence par, <code>\=</code> fini par, <code>#=</code> contient, et <code>!#=</code> ne contient pas, la fonction <code>text_eval("arg1";op;"arg2")</code> renvoie alors <code>1</code> ou <code>0</code> si vrai ou faux</li>
+    <li>exemple de code avec <code>text()</code> qui inverse les lettres saisie par l'utilisateur : <code>[[[{var_local|textd|="text(prompt("vôtre texte à inversé"))"}{var_local|textf|=""}{var_local|indexx|=0}{var_local|alphabet|="abcdefghijklmnopqrstuvwxyz"}{repeat||text_len("text(var_local|textd|)")||{var_local|indexx|=++}{var_local|letter|="text(text_letter("text(var_local|textd|)";var_local|indexx|))"}{var_local|index|="num(text_find("text(var_local|alphabet|)";"text(var_local|letter|)";1)*-1)"}{if||var_local|index|||!=||0||{var_local|letter|="text(text_letter("text(var_local|alphabet|)";var_local|index|))"}}{var_local|textf|="text(var_local|textf|)text(var_local|letter|)"}}{print("text(var_local|textf|)")}]]]
+</code></li>
   </ul>
 
   <h2>Paramètres système</h2>
