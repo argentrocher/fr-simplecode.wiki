@@ -53,7 +53,7 @@
   <h2>Contrôle de programme</h2>
   <ul>
     <li><code>[[[ ]]]</code> : délimite un programme composé de bloc simple formé par <code>{</code> et finit par <code>}</code></li>
-    <li><code>$//</code> puis <code>//$</code> permettent d'écrire des commentaires de façon sûr (car il est parfois possible d'écrire du texte sans qui ne provoque pas d'erreur)</li>
+    <li><code>$//</code> puis <code>//$</code> permettent d'écrire des commentaires de façon sûr (car il est parfois possible d'écrire du texte sans qu'il ne provoque pas d'erreur)</li>
     <li><code>v1</code> et <code>v2</code> sont des valeurs numériques. <code>condition</code> est un signe d'évaluation, il peut être <code>?=</code> = , <code>!=</code>, <code><=</code>, <code>>=</code>, <code><</code> ou <code>></code>.</li>
     <li><code>if||v1||condition||v2||</code> est une condition de script il se trouve dans un bloc et inclus des blocs interne <code>{}</code> qui seront exécuté ou non en fonction de la condition</li>
     <li><code>||else||</code> : condition alternative incluse dans le bloc if</li>
@@ -166,10 +166,17 @@
 </code></li>
   </ul>
 
+  <h2>Charactère interdit dans du texte</h2>
+  <ul>
+  <li>les charactères interdits dans le texte pour des raisons de bon fonctionnement du code sont :<br><code>" | ( ) { } [ ]</code><br>leurs utilisations peux provoqué des erreurs surtout en cas de non équité des éléments, par exemple, il faut toujours fermé une parenthèse ouverte ...</li>
+  <li>L'utilisation de ces charactères dans les noms de variables et autre est donc interdite et provoque un message d'erreur</li>
+  </ul>
+
   <h2>Paramètres système</h2>
   <ul>
-    <li>Modifiables via le fichier <code>fr-simplecode.conf</code> avec la commande <code>CONF</code></li>
+    <li>Modifiables via le fichier <code>fr-simplecode.conf</code> avec la commande <code>CONF</code> (<code>CONF</code> contient la majorité des paramètres sur 1 état lors du premier lancement de l'application)</li>
     <li>Exemples : <code>###sortie_erreur:true###</code>, <code>###stop_script_erreur:false###</code>, etc.</li>
+    <li>+ les paramètres système de vôtre fr-simplecode sont dans <code>info</code></li>
   </ul>
   <h2>Autre info</h2>
   <ul>
