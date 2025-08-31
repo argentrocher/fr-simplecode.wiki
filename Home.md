@@ -68,7 +68,7 @@
     <li><code>n</code> est une valeur numérique</li>
     <li><code>repeat||n||</code> : boucle répétée un nombre de fois indiqué, <code>n</code> peut être <code>endless</code> ou <code>infini</code> pour dire que la boucle sera répété indéfiniment ! inclure une sortie avec <code>break()</code> ou <code>exit</code></li>
     <li>exemple de boucle classique: <code>[[[{var|rr|=10}{repeat||var|rr|+1||{print("hello !")}}{print("fin")}]]]</code> va afficher <code>hello !</code> 11 fois (var rr est à 10, +1=11) puis <code>fin</code></li>
-    <li>exemple de boucle infini (pas infini) : <code>[[[{var|c|=0}{repeat||endless||{print("Hello ! ("var|c|+1")")}{if||var|c|||?=||10||{break(1)}||else||{var|c|=++}}}{print("fin")}]]]</code> va afficher <code>hello ! (1...)</code> puis fin la 12 ème fois</li>
+    <li>exemple de boucle infini (pas infini) : <code>[[[{var|c|=0}{repeat||endless||{print("Hello ! (num(var|c|+1))")}{if||var|c|||?=||10||{break(1)}||else||{var|c|=++}}}{print("fin")}]]]</code> va afficher <code>hello ! (1...)</code> puis fin la 12 ème fois</li>
     <li><code>exit</code> : quitte le programme</li>
     <li><code>break(n)</code>, <code>pause(n)</code> : arrêt de boucle, <code>n</code> est le nombre d'arrêt de boucle, ! il compte les if aussi si pas en boucle infini !</li>
     <br>
