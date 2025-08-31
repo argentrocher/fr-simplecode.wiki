@@ -61,6 +61,10 @@
     <li>info avancé : <code>if||v1||condition||v2||</code> peut inclure une case <code>[[nbloc]]</code> avec <code>nbloc</code> la valeur du nombre de bloc à exécuté si la condition est vrai et est prioritaire par rapport à <code>||else||</code> et plus rapide</li>
     <li>exemple de condition simple : <code>[[[{var|a|=1}{if||var|a|||?=||1||{print("a est égal à 1")}||else||{print("a n'est pas égal à 1")}{print("ok")}}]]]</code></li>
     <li>exemple de condition avancée : <code>[[[{var|a|=1}{if||var|a|||?=||1||[[1]]{print("a est égal à 1")}{print("a n'est pas égal à 1")}{print("ok")}}]]]</code></li>
+    <li><code>if?||v||</code> et <code>if!||v||</code> sont comme des <code>if||v||!=||0||</code> pour <code>?</code> et <code>if||v||?=||0||</code> pour <code>!</code></li>
+    <li>exemple : <code>[[[{var_local|me|=0}{if!||var_local|me|||{print("a")}||else||{print("b")}}]]]</code> affiche <code>a</code></li>
+    <li><code>if(arg)</code> : avec <code>arg</code> une série de <code>|| ||</code> qu'il soit simple ou avec <code>!|| ||</code>, des parenthèses imbriqué <code>()</code> et des <code>and</code> et <code>or</code></li>
+    <li>exemple : <code>[[[{var_local|me|=12}{si(?||var_local|me||| and ||modulo(var_local|me|;3)||?=||0|| and ||modulo(var_local|me|;6)||?=||0||)[[1]]{print("a")}{print("b")}}]]]</code> renvoie <code>a</code> temps que la variable local <code>me</code> n'est pas null et est un multiple de 6</li>
     <li><code>n</code> est une valeur numérique</li>
     <li><code>repeat||n||</code> : boucle répétée un nombre de fois indiqué, <code>n</code> peut être <code>endless</code> ou <code>infini</code> pour dire que la boucle sera répété indéfiniment ! inclure une sortie avec <code>break()</code> ou <code>exit</code></li>
     <li>exemple de boucle classique: <code>[[[{var|rr|=10}{repeat||var|rr|+1||{print("hello !")}}{print("fin")}]]]</code> va afficher <code>hello !</code> 11 fois (var rr est à 10, +1=11) puis <code>fin</code></li>
@@ -74,7 +78,7 @@
 
   <h2>Affichage</h2>
   <ul>
-    <li><code>print(arg)</code> ou <code>affiche(arg)</code> : affiche une valeur ou un texte <code>arg</code>, si il est entre "..." pas évalué en nombre, sinon évalué. <code>[/n]</code> dans des "" sur print permet de faire un saut de ligne.</li>
+    <li><code>print(arg)</code> ou <code>affiche(arg)</code> : affiche une valeur ou un texte <code>arg</code>, si il est entre "..." pas évalué en nombre, sinon évalué. Dans des "" sur print :<br><code>[/n]</code> permet de faire un saut de ligne.<br><code>[/0]</code> arrête la chaîne immédiatement.<br><code>[/l'index']</code> avec <code>'index'</code> permet de faire un charactère interdit : <code>0</code>=<code> </code>, <code>1</code>=<code>"</code>, <code>2</code>=<code>|</code>, <code>3</code>=<code>[</code>, <code>4</code>=<code>]</code>, <code>5</code>=<code>(</code>, <code>6</code>=<code>)</code></li>
     <li><code>output_input(true/false)</code> : active/désactive l'affichage de la saisie de texte de l'utilisateur hors script lancé (soit <code>true</code> soit <code>false</code>)</li>
     <li>peut aussi être en français : <code>sortir_entrée(vrai/faux)</code></li>
     <li><code>###sortie_affiche:pasdevirgule###</code> ou <code>###output_print:notcomma###</code> : supprime les virgules dans les affichages print</li>
@@ -126,7 +130,7 @@
   <ul>
     <li><code>prompt(arg)</code> : affiche un message comme un print sur <code>arg</code> et attend une entrée qui remplacera <code>prompt(arg)</code> par la valeur de l'utilisateur</li>
     <li><code>execute(arg)</code> : exécute une commande système sur le cmd sur <code>arg</code> (! depuis la 0.3, certaines commandes sont volontairement bloqué)</li>
-    <li><code>speak(arg)</code> / <code>parle(arg)</code> : synthèse vocale sur <code>arg</code> comme un print (pas de <code>[/n]</code>)</li>
+    <li><code>speak(arg)</code> / <code>parle(arg)</code> : synthèse vocale sur <code>arg</code> comme un print (pas de <code>[/n]</code> ou autre, seulement print)</li>
     <li><code>screen_size(x)</code> et <code>screen_size(y)</code> : taille de vôtre écran en <code>x</code> pixels et <code>y</code> pixels</li>
     <li><code>sleep(val)</code> : pause en millisecondes sur <code>val</code></li>
     <li><code>threading(script)</code>, <code>close_threading()</code> : exécution parallèle, <code>script</code> est un programme sous la forme habituelle <code>[[[ ]]]</code> et <code>close_threading()</code> ferme tout les programmes parallèles en cour d'exécution</li>
