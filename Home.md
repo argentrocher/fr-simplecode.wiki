@@ -186,6 +186,7 @@
   <ul>
    <li>la fonction <code>info</code> contient toute la doc de manière différente et montre d'autre choix non expliqué ici, et peut varier en fonction de vôtre version exacte</li>
    <li>utiliser <code>licence</code> pour avoir la licence de fr-simplecode</li>
+   <li><code>version()</code> renvoie la version de l'app en nombre depuis la 0.3 (renvoie <code>0.3</code> si la version est 0.3 ...)</li>
   </ul>
 <h2>merci d'avoir choisi fr-simplecode</h2>
 <img width="142" height="154" alt="calcullogo" src="https://github.com/user-attachments/assets/a43b8844-1804-4935-a6b2-10611018558d" />
