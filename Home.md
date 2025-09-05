@@ -4,7 +4,7 @@
 
 <h3>fr-simplecode est un language de code informatique consu sur la base d'une interface de calculatrice (première version en c et python pour une interface tkinter sur le référenciel calculatrice-windows.exe : <a href="https://github.com/argentrocher/calculatrice-windows.exe">https://github.com/argentrocher/calculatrice-windows.exe</a> sous le nom de principal_calculatrice.exe)</h3>
 
- <h3>dernière version de fr-simplecode0.3 inclu : </h3>
+ <h3>dernière version stable fr-simplecode0.3 inclu : </h3>
 
  <h2>Fonctions de base</h2>
   <ul>
