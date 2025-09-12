@@ -7,6 +7,14 @@
 <li>la fixation des nombres sans virgule reste à deux chiffres après la virgule de manière automatique ; ex: 12 donnera <code>12.00</code> ou 12,1 donnera <code>12.10</code></li>
 <li>si vous souhaité un affichage en puissance si la valeur est trop élevée par rapport au buffer standard, vous pouvez utilisé le mode scientifique :<ul><li>activer : <code>###mode_scientifique:oui###</code> ou <code>###scientific_mode:true###</code></li><li>désactiver : <code>###mode_scientifique:non###</code> ou <code>###scientific_mode:false###</code></li></ul></li>
 </ul>
+<h2>charactères spécifique en texte " "</h2>
+<ul>
+<li><code>[/n]</code>,<code>[/0]</code>,<code>[/l0]</code>,<code>[/l1]</code>,<code>[/l2]</code>,<code>[/l3]</code>,<code>[/l4]</code>,<code>[/l5]</code>,<code>[/l6]</code> sont désormais disponibles partout est sécurisé.</li>
+<li>=<code>\n</code>,  <code>\0</code>,   <code> </code>,   <code>\"</code>,   <code>|</code>,   <code>[</code>,   <code>]</code>,   <code>(</code>,   <code>)</code> (correspondance).</li>
+<li><code>prompt()</code> et <code>dll||[fonctionname(arg)]</code> : sortie et réponse (parsing inverse).</li>
+<li><code>speak()</code> et <code>print()</code> : sortie.</li>
+<li>toutes les fonction qui commence par text (ex: <code>text_eval("arg";op;"arg")</code> ou <code>text_letters("arg";index;index)</code> ...)</li>
+</ul>
 <h2>nouvelle fonction mathématique :</h2>
 <ul>
 <li><code>pow(v1;v2)</code> : permet de faire une puissance (ou une racine si <span>$v2<1$</span> et <span>$v2>0$</span>) de <code>v1</code> par <code>v2</code></li>
