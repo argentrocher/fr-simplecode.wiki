@@ -20,3 +20,7 @@
 <li><code>pow(v1;v2)</code> : permet de faire une puissance (ou une racine si <span>$v2<1$</span> et <span>$v2>0$</span>) de <code>v1</code> par <code>v2</code></li>
 <li><code>hash("arg")</code> permet de hachage du texte <code>arg</code> en un nombre haché sur la partie entière de 11 chiffres maximum, et 3 à quatre décimaux donnant la longueur du texte <code>arg</code> (! le hachage d'un texte en nombre ne peut pas être reconstruit avec le nombre haché)</li>
 </ul>
+<h2>ajout de time :</h2>
+<ul>
+<li><code>time(reset)</code> vide le buffer de time(info) si il n'est pas à 0</li>
+</ul>
