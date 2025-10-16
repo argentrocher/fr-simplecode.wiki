@@ -24,3 +24,9 @@
 <ul>
 <li><code>time(reset)</code> vide le buffer de time(info) si il n'est pas à 0</li>
 </ul>
+<h2>les tables : modification</h2>
+<ul>
+<li>attention, les tables sont désormais évalué pour toutes les valeurs, pour écrire du texte, entre <code>" "</code> obligatoire, sinon le reste est évalué en nombre</li>
+<li>fonctions concernées :</li>
+<li><code>table|name|=[[6;[[2+2;4]]; ... ;"a"]]</code>, <code>table|name|.edit()()</code> et <code>table|name|.add()</code></li>
+</ul>
