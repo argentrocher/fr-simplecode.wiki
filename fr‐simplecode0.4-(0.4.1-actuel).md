@@ -1,0 +1,179 @@
+<h1>nouveauté de la version fr-simplecode0.4</h1>
+<h2>normalisation des nombres en double</h2>
+<ul>
+<li>les nombres/valeur numérique de programme sont désormais disponible jusqu'à 15 de manière stable (16 si on considère le signe)</li>
+<li>la virgule des nombre ressort désormais automatiquement en <code>.</code> et ne varie plus en <code>,</code>, même si la lecture n'est pas bloquer pour celle-ci ; ex: 1,23 donnera <code>1.23</code> sans erreur</li>
+<li>pour activer l'affichage en virgule <code>,</code> partiel (hors appel par <code>num()</code>) comme la 0.3 : <code>###mode_virgule:oui###</code> ou <code>###comma_mode:true###</code>, pour remettre en <code>.</code> <code>###mode_virgule:non###</code> ou <code>###comma_mode:false###</code></li>
+<li>la fixation des nombres sans virgule reste à deux chiffres après la virgule de manière automatique ; ex: 12 donnera <code>12.00</code> ou 12,1 donnera <code>12.10</code></li>
+<li>si vous souhaité un affichage en puissance si la valeur est trop élevée par rapport au buffer standard, vous pouvez utilisé le mode scientifique :<ul><li>activer : <code>###mode_scientifique:oui###</code> ou <code>###scientific_mode:true###</code></li><li>désactiver : <code>###mode_scientifique:non###</code> ou <code>###scientific_mode:false###</code></li></ul></li>
+</ul>
+<h2>charactères spécifique en texte " "</h2>
+<ul>
+<li><code>[/n]</code>,<code>[/0]</code>,<code>[/l0]</code>,<code>[/l1]</code>,<code>[/l2]</code>,<code>[/l3]</code>,<code>[/l4]</code>,<code>[/l5]</code>,<code>[/l6]</code> sont désormais disponibles partout est sécurisé.</li>
+<li>=<code>\n</code>,  <code>\0</code>,   <code> </code>,   <code>\"</code>,   <code>|</code>,   <code>[</code>,   <code>]</code>,   <code>(</code>,   <code>)</code> (correspondance).</li>
+<li><code>prompt()</code> et <code>dll||[fonctionname(arg)]</code> : sortie et réponse (parsing inverse).</li>
+<li><code>speak()</code> et <code>print()</code> : sortie.</li>
+<li>toutes les fonction qui commence par text (ex: <code>text_eval("arg";op;"arg")</code> ou <code>text_letters("arg";index;index)</code> ...)</li>
+</ul>
+<h2>nouvelle fonction mathématique :</h2>
+<ul>
+<li><code>pow(v1;v2)</code> : permet de faire une puissance (ou une racine si <span>$v2<1$</span> et <span>$v2>0$</span>) de <code>v1</code> par <code>v2</code></li>
+<li><code>hash("arg")</code> permet de hachage du texte <code>arg</code> en un nombre haché sur la partie entière de 11 chiffres maximum, et 3 à quatre décimaux donnant la longueur du texte <code>arg</code> (! le hachage d'un texte en nombre ne peut pas être reconstruit avec le nombre haché)</li>
+</ul>
+<h2>ajout de time :</h2>
+<ul>
+<li><code>time(reset)</code> vide le buffer de time(info) si il n'est pas à 0</li>
+</ul>
+<h2>les tables : modification</h2>
+<ul>
+<li>attention, les tables sont désormais évalué pour toutes les valeurs, pour écrire du texte, entre <code>" "</code> obligatoire, sinon le reste est évalué en nombre
+<ul>
+<li>fonctions concernées :</li>
+<li><code>table|name|=[[6;[[2+2;4]]; ... ;"a"]]</code>, <code>table|name|.edit()()</code> et <code>table|name|.add()</code></li>
+</ul>
+</li>
+<h5>considérer les <code>table||</code> si dessous avec un nom variable situé entre les | | précédemment appelé <code>name</code> mais peut varier selon vos choix</h5>
+
+  <li>
+    <code>table||.become("arg")</code>
+    <ul>
+      <li>en début d'un block uniquement, pas de réponse.</li>
+      <li><code>arg</code> est une table pouvant être fournie avec la fonction <code>text()</code>.</li>
+      <li>Permet de lire une table issue de la version 0.3.</li>
+      <li>Les valeurs textuelles sont automatiquement entourées de guillemets <code>" "</code> par détection dans la table fournit.</li>
+      <li>Aucune opération de table si dessous n’est effectuée dans cette forme.</li>
+    </ul>
+  </li>
+
+  <li>
+    <code>table||=...</code>
+    <ul>
+      <li>Permet  désormais de combiner plusieurs tables entre elles et d’effectuer des calculs simples (voir version matricielle de cette méthode pour autres calculs si dessous).</li>
+      <li>Pour reprendre une table existante, il suffit d’écrire <code>table||</code> dans le calcul (<code>table||![0]</code> le permet aussi, voir si dessous).</li>
+      <li>
+        <strong>Ajouter des cases :</strong>
+        <ul>
+          <li>Utiliser <code>+</code> avec une nouvelle table ou des valeurs directes.</li>
+          <li>Exemple :
+            <pre><code>
+table|a| = [[3;"jhon";7]]
+table|a| = table|a| + [[1;2]]
+Résultat table|a| → [[3.00;"jhon";7.00;1.00;2.00]] 
+.
+Code frc : [[[{table|a|=[[3;"jhon";7]]}{table|a|=table|a|+[[1;2]]}{table|a|.sea()}]]]
+            </code></pre>
+            ajoute les cases <code>1</code> et <code>2</code> à la fin de la table a déjà existante.
+          </li>
+        </ul>
+      </li>
+      <li>
+        <strong>Retirer des cases :</strong>
+        <ul>
+          <li>Utiliser <code>-</code> suivi d’une table contenant les valeurs à retirer.</li>
+          <li>Les suppressions se font en partant de la fin, uniquement au niveau 0 (pas de sous-tables).</li>
+          <li>Exemple :
+            <pre><code>
+table|a| = [[3;56;9;67;8;56;77;0;56;[[56;9]];18]]
+table|a| = table|a| - [[56;56]]
+Résultat → [[3.00;56.00;9.00;67.00;8.00;77.00;0.00;[[56.00;9.00]];18.00]]
+.
+Code frc : [[[{table|a|=[[3;56;9;67;8;56;77;0;56;[[56;9]];18]]}{table|a|=table|a|-[[56;56]]}{table|a|.sea()}]]]
+            </code></pre>
+          </li>
+        </ul>
+    <li><strong>les autres opérations possibles sur <code>table||=...</code></strong>
+    <ul>
+      <li>Les opérateurs utilisables au niveau 0 (pas de sous-tables) :
+        <ul>
+          <li><code>+</code> : addition</li>
+          <li><code>-</code> : soustraction</li>
+          <li><code>*</code> : multiplication</li>
+          <li><code>/</code> : division</li>
+          <li><code>%</code> : modulo</li>
+          <li><code>#</code> : division entière</li>
+          <li><code>^</code> : puissance</li>
+        </ul>
+      </li>
+      <li>Lorsqu’un opérateur est rencontré, toute la fin de l’expression est considérée comme un nombre (aucune sous-table après).</li>
+      <li>Éviter de mélanger les opérations de table (<code>-</code>) et les calculs numériques dans une même ligne.</li>
+      <li>Exemple :
+        <pre><code>
+table|a| = [[3;56;9;67;8;56;77;0;56;[[56;9]];18]]
+table|a| = table|a| + 3
+Résultat → [[6.00;59.00;12.00;70.00;11.00;59.00;80.00;3.00;59.00;[[56.00;9.00]];21.00]]
+        </code></pre>
+      </li>
+    </ul>
+    </li>
+    </ul>
+  </li>
+
+  <li>
+    <code>table||=**...</code>
+    <ul>
+      <li>Effectue des <strong>opérations matricielles</strong> entre tables.</li>
+      <li>Les calculs sont appliqués aux cases correspondantes des tables.</li>
+      <li>Les multiplications implicites entre tables sont autorisées.</li>
+      <li>Un élément non encadré par <code>[[]]</code> est traité comme une table à une seule case et appliqué à toutes les cases de la table de gauche.</li>
+      <li>Les textes sont prioritaires sur les nombres et ne sont jamais modifiés.</li>
+      <li>Si deux textes sont combinés, celui de gauche est conservé.</li>
+      <li>Exemples :</li>
+      <ul>
+        <li>
+          <strong>Exemple 1 :</strong>
+          <pre><code>
+table|a| = **[[3;45;67;[[34;"f";6]];7;[[1;4]]]] + (5+6)
+Résultat → [[14.00;56.00;78.00;[[45.00;"f";17.00]];18.00;[[12.00;15.00]]]]
+          </code></pre>
+        </li>
+        <li>
+          <strong>Exemple 2 :</strong>
+          <pre><code>
+table|a| = **[[3;45;67;[[34;6;"f"]];7;[[1;4]]]] [[1;[[2;3]]]]
+Résultat → [[3.00;[[90.00;135.00]];67.00;[[68.00;18.00;"f"]];7.00;[[2.00;12.00]]]]
+          </code></pre>
+        </li>
+        <li>
+          <strong>Exemple 3 :</strong>
+          <pre><code>
+table|a| = **"momo" + [[1;3;67;[[34;"f";"kkk";4;[[34]]]];17;"c"]]
+Résultat → [["momo";"momo";"momo";[["momo";"momo";"momo";"momo";[["momo"]]]];"momo";"momo"]]
+          </code></pre>
+        </li>
+      </ul>
+    </ul>
+  </li>
+
+  <li>
+    <code>table||![]</code>
+    <ul>
+      <li>Permet d’accéder à des sous-tables via des index entre crochets.</li>
+      <li>Les index commencent à 1 (pas de 0 sauf cas exceptionnel).</li>
+      <li><code>[1]</code> → première case de la table.</li>
+      <li><code>[0]</code> → renvoie toute la table, sans index supplémentaires.</li>
+      <li>Exemple :
+        <pre><code>table||![0] ⇔ table||.sea() (sans affichage)</code></pre>
+      </li>
+      <li>Différences avec <code>table||[]</code> :
+        <ul>
+          <li><code>table||![]</code> retire les guillemets des textes pour un affichage brut.</li>
+          <li>Peut renvoyer un ensemble de sous-cases, pas seulement une valeur simple.</li>
+        </ul>
+      </li>
+      <li>Exemples :
+        <pre><code>
+table|n| = [[3;78.986;[[12;6;"word"]];"word"]]
+table|n|![3] → [[12.00;6.00;word]]
+table|n|[3]  → 12.00
+        </code></pre>
+      </li>
+      <li><strong>Assignation autorisée :</strong>
+        <pre><code>
+table|a| = table|n|![3]
+Résultat → [[12.00;6.00;"word"]]
+        </code></pre>
+      </li>
+    </ul>
+  </li>
+
+</ul>
