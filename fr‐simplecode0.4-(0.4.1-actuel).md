@@ -226,5 +226,42 @@ Code frc : [[[{table|n|=[[3;78.986;[[12;6;"word"]];"word"]]}{print("text(table|n
       </li>
     </ul>
   </li>
-
+  <li><code>table||=++</code>
+    <ul>
+      <li>Permet d'ajouté une case à la fin d'une table (qui existe ou non).</li>
+      <li>La nouvelle case créer est automatiquement un nombre de valeur <code>0.00</code>.</li>
+      <li><strong>Exemple 1 :</strong>
+      <pre><code>
+table|a| = [[]] --> nul
+table|a| = ++
+Résultat → [[0.00]]
+.
+Code frc : [[[{table|a|=[[]]}{table|a|=++}{table|a|.sea()}]]]
+      </code></pre>
+      </li>
+      <li><strong>Exemple 2 :</strong>
+      <pre><code>
+table|a| = [[2;98;"ok";[[3;4]]]] 
+table|a| = ++
+Résultat → [[2.00;98.00;"ok";[[3.00;4.00]];0.00]]
+.
+Code frc : [[[{table|a|=[[2;98;"ok";[[3;4]]]]}{table|a|=++}{table|a|.sea()}]]]
+      </code></pre>
+      </li>
+    </ul>
+  </li>
+  <li><code>table||=--</code>
+    <ul>
+      <li>Permet de retiré la dernière case d'une table en partant de la fin.</li>
+      <li><strong>Exemple :</strong> 
+      <pre><code>
+table|a| = [[2;98;"ok";[[3;4]];9]] 
+table|a| = --
+Résultat → [[2.00;98.00;"ok";[[3;4]]]]
+.
+Code frc : [[[{table|a|=[[2;98;"ok";[[3;4]];9]]}{table|a|=--}{table|a|.sea()}]]]
+      </code></pre>
+      </li>
+    </ul>
+  </li>
 </ul>
