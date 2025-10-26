@@ -22,7 +22,27 @@
 </ul>
 <h2>ajout de time :</h2>
 <ul>
-<li><code>time(reset)</code> vide le buffer de time(info) si il n'est pas à 0</li>
+<li><code>time(reset)</code> vide le buffer de <code>time(info)</code> si il n'est pas à 0 (vide)
+<ul>
+  <li>si <code>time(reset)</code> renvoie 1 cela signifie que le timer n'est pas en cour donc qu'il a été end mais qu'il n'a pas encore été vidé avant, donc maintenant il l'est.</li>
+  <li>dans tout les autres cas, <code>time(reset)</code> renvoie 0.</li>
+  <li>Exemple : 
+  <pre><code>
+Console frc :
+time(info) --> 0.00
+time(reset) --> 0.00
+time(start) --> 1.00
+time(reset) --> 0.00 (NULL: used and not end)
+time(info) --> delay since the start (in number)
+time(end) --> delay since the start (in number)
+time(info) --> delay equal to end (in number)
+time(reset) --> 1.00
+time(info) --> 0.00
+time(reset) --> 0.00 (NULL: used and not start and end after)
+  </code></pre>
+  </li>
+</ul>
+</li>
 </ul>
 <h2>les tables : modification</h2>
 <ul>
@@ -37,11 +57,19 @@
   <li>
     <code>table||.become("arg")</code>
     <ul>
-      <li>en début d'un block uniquement, pas de réponse.</li>
+      <li>en début d'un block uniquement, pas de réponse et avec arg entre <code>" "</code> obligatoire.</li>
       <li><code>arg</code> est une table pouvant être fournie avec la fonction <code>text()</code>.</li>
       <li>Permet de lire une table issue de la version 0.3.</li>
       <li>Les valeurs textuelles sont automatiquement entourées de guillemets <code>" "</code> par détection dans la table fournit.</li>
       <li>Aucune opération de table si dessous n’est effectuée dans cette forme.</li>
+      <li>Exemple : 
+      <pre><code>
+var_local|a| = "[[moi;6;18;[[ok;no;999.9]];11]]"
+table|a|.become("text(var_local|a|)")
+Résultat table|a| → [["moi";6.00;18.00;[["ok";"no";999.90]];11.00]]
+.
+Code frc : [[[{var_local|a|="[[moi;6;18;[[ok;no;999.9]];11]]"}{table|a|.become("text(var_local|a|)")}{table|a|.sea()}]]]
+      </code></pre>
     </ul>
   </li>
 
@@ -81,7 +109,7 @@ Code frc : [[[{table|a|=[[3;56;9;67;8;56;77;0;56;[[56;9]];18]]}{table|a|=table|a
             </code></pre>
           </li>
         </ul>
-    <li><strong>les autres opérations possibles sur <code>table||=...</code></strong>
+    <li><strong>les autres opérations possibles sur <code>table||=...</code> (à la fin de la commande uniquement)</strong>
     <ul>
       <li>Les opérateurs utilisables au niveau 0 (pas de sous-tables) :
         <ul>
@@ -101,7 +129,10 @@ Code frc : [[[{table|a|=[[3;56;9;67;8;56;77;0;56;[[56;9]];18]]}{table|a|=table|a
 table|a| = [[3;56;9;67;8;56;77;0;56;[[56;9]];18]]
 table|a| = table|a| + 3
 Résultat → [[6.00;59.00;12.00;70.00;11.00;59.00;80.00;3.00;59.00;[[56.00;9.00]];21.00]]
+.
+Code frc : [[[{table|a|=[[3;56;9;67;8;56;77;0;56;[[56;9]];18]]}{table|a|=table|a|+3}{table|a|.sea()}]]]
         </code></pre>
+        donc <code>[[56;9]]</code> n'est pas impacté par le +3
       </li>
     </ul>
     </li>
@@ -124,6 +155,8 @@ Résultat → [[6.00;59.00;12.00;70.00;11.00;59.00;80.00;3.00;59.00;[[56.00;9.00
           <pre><code>
 table|a| = **[[3;45;67;[[34;"f";6]];7;[[1;4]]]] + (5+6)
 Résultat → [[14.00;56.00;78.00;[[45.00;"f";17.00]];18.00;[[12.00;15.00]]]]
+.
+Code frc : [[[{table|a|=**[[3;45;67;[[34;"f";6]];7;[[1;4]]]]+(5+6)}{table|a|.sea()}]]]
           </code></pre>
         </li>
         <li>
@@ -131,7 +164,10 @@ Résultat → [[14.00;56.00;78.00;[[45.00;"f";17.00]];18.00;[[12.00;15.00]]]]
           <pre><code>
 table|a| = **[[3;45;67;[[34;6;"f"]];7;[[1;4]]]] [[1;[[2;3]]]]
 Résultat → [[3.00;[[90.00;135.00]];67.00;[[68.00;18.00;"f"]];7.00;[[2.00;12.00]]]]
+.
+Code frc : [[[{table|a|=**[[3;45;67;[[34;6;"f"]];7;[[1;4]]]][[1;[[2;3]]]]}{table|a|.sea()}]]]
           </code></pre>
+          car le <code>*</code> est implicite, cela revient à : <code>table|a|=**[[3;45;67;[[34;6;"f"]];7;[[1;4]]]]*[[1;[[2;3]]]]</code>.
         </li>
         <li>
           <strong>Exemple 3 :</strong>
@@ -139,6 +175,7 @@ Résultat → [[3.00;[[90.00;135.00]];67.00;[[68.00;18.00;"f"]];7.00;[[2.00;12.0
 table|a| = **"momo" + [[1;3;67;[[34;"f";"kkk";4;[[34]]]];17;"c"]]
 Résultat → [["momo";"momo";"momo";[["momo";"momo";"momo";"momo";[["momo"]]]];"momo";"momo"]]
           </code></pre>
+          car <code>"momo"</code> est prioritaire aux autres textes vu qu'il est sur la gauche.
         </li>
       </ul>
     </ul>
@@ -149,28 +186,42 @@ Résultat → [["momo";"momo";"momo";[["momo";"momo";"momo";"momo";[["momo"]]]];
     <ul>
       <li>Permet d’accéder à des sous-tables via des index entre crochets.</li>
       <li>Les index commencent à 1 (pas de 0 sauf cas exceptionnel).</li>
-      <li><code>[1]</code> → première case de la table.</li>
-      <li><code>[0]</code> → renvoie toute la table, sans index supplémentaires.</li>
+      <li><code>[1]</code> → première case de la table, etc ...</li>
+      <li><code>[0]</code> → renvoie toute la table, sans index supplémentaires si un seul et unique index profondeur 0.</li>
       <li>Exemple :
-        <pre><code>table||![0] ⇔ table||.sea() (sans affichage)</code></pre>
+        <pre><code>table||![0] ⇔ table||.sea() (sans l'affichage)</code></pre>
       </li>
       <li>Différences avec <code>table||[]</code> :
         <ul>
           <li><code>table||![]</code> retire les guillemets des textes pour un affichage brut.</li>
-          <li>Peut renvoyer un ensemble de sous-cases, pas seulement une valeur simple.</li>
+          <li>Peut renvoyer un ensemble de sous-cases, pas seulement une valeur simple comme table||[].</li>
         </ul>
       </li>
       <li>Exemples :
         <pre><code>
 table|n| = [[3;78.986;[[12;6;"word"]];"word"]]
-table|n|![3] → [[12.00;6.00;word]]
+table|n|![3] → [[12.00;6.00;word]] (sous table)
 table|n|[3]  → 12.00
+.
+Code frc : [[[{table|n|=[[3;78.986;[[12;6;"word"]];"word"]]}{print("text(table|n|![3])")}{print("text(table|n|[3])")}]]]
         </code></pre>
       </li>
       <li><strong>Assignation autorisée :</strong>
         <pre><code>
+table|n| = [[3;78.986;[[12;6;"word"]];"word"]]
 table|a| = table|n|![3]
 Résultat → [[12.00;6.00;"word"]]
+.
+Code frc : [[[{table|n|=[[3;78.986;[[12;6;"word"]];"word"]]}{table|a|=table|n|![3]}{table|a|.sea()}]]]
+        </code></pre>
+      </li>
+      <li><strong>Si la case visé est une simple valeur, le résultat sera le même :</strong>
+        <pre><code>
+table|n| = [[3;78.986;[[12;6;"word"]];"word"]]
+table|n|![3][2] → 6.00 
+table|n|[3][2]  → 6.00
+.
+Code frc : [[[{table|n|=[[3;78.986;[[12;6;"word"]];"word"]]}{print("text(table|n|![3][2])")}{print("text(table|n|[3][2])")}]]]
         </code></pre>
       </li>
     </ul>
