@@ -43,6 +43,23 @@ time(reset) --> 0.00 (NULL: used and not start and end after)
   </li>
 </ul>
 </li>
+<li><code>time_delay()</code> et <code>time_delay(arg)</code>:
+<ul>
+ <li><code>time_delay()</code> sans argument ou avec un argument de valeur null (<code>0</code>) renvoie le temps actuel sous la forme: <code>jourheureminuteseconde.milliseconde</code><br>(jour-3chiffres,heure/minute/seconde-2chiffre,milliseonde-3chiffres)</li>
+ <li><code>time_delay(arg)</code> avec <code>arg</code> un argument provenant d'un ancien <code>time_delay()</code> (ou sous le même format en nombre sinon renvoie <code>-1</code>) renvoie sous le même format que time_delay() la différence de temps écoulé entre les deux.</li>
+ <li>Exemple :
+ <pre><code>
+var_local|u| = time_delay() <strong>or</strong> var_local|u| = time_delay(0) → is a actual time
+print(var_local|u|) → is a time, example : 317162117.342
+sleep(250) → break of 250 ms
+var_local|uu| = time_delay(var_local|u|) → is a elapsed time ~= 250 ms
+print(var_local|uu|) → elapsed time, example : 0.258
+.
+Code frc : [[[{var_local|u|=time_delay(0)}{print(var_local|u|)}{sleep(250)}$//pause de 250ms//${var_local|uu|=time_delay(var_local|u|)}{print(var_local|uu|)}]]]
+ </code></pre>
+ </li>
+</ul>
+</li>
 </ul>
 <h2>les tables : modification</h2>
 <ul>
