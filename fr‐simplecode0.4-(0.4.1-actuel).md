@@ -14,6 +14,7 @@
 <li><code>prompt()</code> et <code>dll||[fonctionname(arg)]</code> : sortie et réponse (parsing inverse).</li>
 <li><code>speak()</code> et <code>print()</code> : sortie.</li>
 <li>toutes les fonction qui commence par text (ex: <code>text_eval("arg";op;"arg")</code> ou <code>text_letters("arg";index;index)</code> ...)</li>
+<li><code>set_input()</code> vers le fichier input.</li>
 </ul>
 <h2>nouvelle fonction mathématique :</h2>
 <ul>
@@ -281,4 +282,10 @@ Code frc : [[[{table|a|=[[2;98;"ok";[[3;4]];9]]}{table|a|=--}{table|a|.sea()}]]]
       </li>
     </ul>
   </li>
+</ul>
+
+<h2>use_script :  nouveau moyen de définition de l'input</h2>
+<ul>
+  <li><code>set_input(arg)</code> avec <code>arg</code> un chaîne comme pour les fonctions <code>print()</code>/<code>return()</code> (ex: arg=<code>6+6 " = "2*6</code> revient à <code>"12 = 12"</code>),</li> 
+  <li>cela permet de redéfinir la valeur de l'input même si la priorité revient à <code>use_script(chemin;input)[script]</code> si son paramètre <code>input</code> est définit dans l'appel.</li>
 </ul>
