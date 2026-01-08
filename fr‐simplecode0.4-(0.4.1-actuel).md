@@ -289,3 +289,22 @@ Code frc : [[[{table|a|=[[2;98;"ok";[[3;4]];9]]}{table|a|=--}{table|a|.sea()}]]]
   <li><code>set_input(arg)</code> avec <code>arg</code> un chaîne comme pour les fonctions <code>print()</code>/<code>return()</code> (ex: arg=<code>6+6 " = "2*6</code> revient à <code>"12 = 12"</code>),</li> 
   <li>cela permet de redéfinir la valeur de l'input même si la priorité revient à <code>use_script(chemin;input)[script]</code> si son paramètre <code>input</code> est définit dans l'appel.</li>
 </ul>
+
+<h2>dll : amélioration de la commande possible :</h2>
+<ul>
+  <li><code>dll|nameorpath|[functionname(arg)]</code> reste toujours valide, l'argument <code>arg</code> type C est toujours un <code>char*</code> et le renvoie est un <code>const char</code></li>
+  <li><code>dll|nameorpath|[[returnfunctype;argtype]functionname(arg)]</code> permet désormais de choisir ce que fait la fonction dll pour la compatibilité (voir spécification de la dll en question)</li>
+  <li><code>returnfunctype</code> et <code>argtype</code> ont les mêmes choix possibles : ils peuvent êtres : <code>char</code> pour string, <code>int</code> pour un entier, <code>double</code> pour un nombre en double, <code>float</code> pour un nombre flottant, <code>bool</code> pour un booléen (spécification C compatible int 0/1), <code>void</code>, <code>null</code> ou <code>none</code> pour pas d'argument à l'envoie ou de réponse attendu.</li>
+  <li>ajout : <code>nameorpath</code> utilise désormais les chemins défini dans le path après le test dans le fichier define_dll_frc.txt si il échoue (attention, si le nom est présent dedans, il sera prioritaire et affichera l'erreur)</li>
+  <li>Exemple : 
+  <pre><code>
+
+Code frc : [[[{print(dll|msvcrt.dll|[[double;double]cos(0)]))}]]] -> affiche 1.00
+
+Code frc : [[[{print(dll|msvcrt.dll|[[bool;int]isalpha(65)])}]]] -> 65 est le code 'A' donc renvoie 1 vrai
+
+Code frc : [[[{dll|msvcrt.dll|[[double;char]printf("a[/n]")]}]]] -> affiche a
+
+  </code></pre>
+  </li>
+</ul>
