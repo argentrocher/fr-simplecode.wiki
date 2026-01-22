@@ -6,6 +6,7 @@
 <li>pour activer l'affichage en virgule <code>,</code> partiel (hors appel par <code>num()</code>) comme la 0.3 : <code>###mode_virgule:oui###</code> ou <code>###comma_mode:true###</code>, pour remettre en <code>.</code> <code>###mode_virgule:non###</code> ou <code>###comma_mode:false###</code></li>
 <li>la fixation des nombres sans virgule reste à deux chiffres après la virgule de manière automatique ; ex: 12 donnera <code>12.00</code> ou 12,1 donnera <code>12.10</code></li>
 <li>si vous souhaité un affichage en puissance si la valeur est trop élevée par rapport au buffer standard, vous pouvez utilisé le mode scientifique :<ul><li>activer : <code>###mode_scientifique:oui###</code> ou <code>###scientific_mode:true###</code></li><li>désactiver : <code>###mode_scientifique:non###</code> ou <code>###scientific_mode:false###</code></li></ul></li>
+<li>Les valeurs <code>infini</code>/<code>endless</code> sont désormais autoriser dans les calculs directement, ils ont la valeur de <strong>10^308</strong> qui est environs le maximum d'un double, et si l'on fait <code>infini+infini</code> cela fait 1 pour toujours ... </li>
 </ul>
 <h2>charactères spécifique en texte " "</h2>
 <ul>
