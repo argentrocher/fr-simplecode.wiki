@@ -309,3 +309,15 @@ Code frc : [[[{dll|msvcrt.dll|[[double;char]printf("a[/n]")]}]]] -> affiche a
   </code></pre>
   </li>
 </ul>
+
+<h2>execute(arg) : modification du code interne</h2>
+
+<ul>
+  <li><code>execute(arg)</code> : arg est toujours une commande du cmd (! pas de " " autour de arg, le texte est déjà en temps que commande (cela permet d'utiliser les " comme dans des commandes directement dans le cmd)).</li>
+  <li>ajout du code de retour : <code>0</code> si la commande échoue dans le cmd (aussi avant si la commande est refusé mais cela provoque un blocage exception de l'interpréteur), sinon, la commande renvoie <code>1</code> après l'exécution de celle-ci.</li>
+  <li>! Les commandes comprenant le mot cmd , PowerShell sont bloqué volontairement.</li>
+  <li>Exemple :<pre>
+
+Code frc : [[[{print(execute(start msedge))}]]] -> affiche 1 après avoir démarré le navigateur edge
+  </pre></li>
+</ul>
