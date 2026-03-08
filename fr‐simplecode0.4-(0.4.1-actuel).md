@@ -321,3 +321,22 @@ Code frc : [[[{dll|msvcrt.dll|[[double;char]printf("a[/n]")]}]]] -> affiche a
 Code frc : [[[{print(execute(start msedge))}]]] -> affiche 1 après avoir démarré le navigateur edge
   </pre></li>
 </ul>
+
+<h2>modification des appels fonctions plus souple :</h2>
+
+<ul>
+  <li>Côté fichier : <code>?func.</code> et sa structure reste la même, mais du côté de l'appelant les arguments ne sont plus obligatoire (ils sont null 0 si non fournit).</li>
+  <li>Exemple :<pre> 
+  IN FILE : 
+?func.my_func(var_local|a|;var_local|b|;table_local|c|=[[]])[[[
+{print("text(var_local|a|) text(var_local|b|)")}
+{table_local|c|.sea()}
+]]]
+
+  IN COMMAND : 
+[[[{my_func()}]]] -> affiche 0.00 0.00 puis [[]] même si les arguments ne sont pas fournit. sinon le reste est équivalent, 
+
+pour changer une valeur avec = on utilise toujours le nom : 
+[[[{my_func(;;table_local|c|=[["hello"]])}]]] -> affiche 0.00 0.00 puis [["hello"]]
+  </pre></li>
+</ul>
