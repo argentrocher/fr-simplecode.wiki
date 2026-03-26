@@ -339,4 +339,5 @@ Code frc : [[[{print(execute(start msedge))}]]] -> affiche 1 après avoir démar
 pour changer une valeur avec = on utilise toujours le nom : 
 [[[{my_func(;;table_local|c|=[["hello"]])}]]] -> affiche 0.00 0.00 puis [["hello"]]
   </pre></li>
+  <li>Sinon, côté déclaration, l'ajout d'un <code>;</code> non suivit d'un argument redonne l'obligation de fournir tout les arguments.</li>
 </ul>
