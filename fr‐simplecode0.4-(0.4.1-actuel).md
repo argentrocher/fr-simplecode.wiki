@@ -155,6 +155,7 @@ Code frc : [[[{table|a|=[[3;56;9;67;8;56;77;0;56;[[56;9]];18]]}{table|a|=table|a
       </li>
     </ul>
     </li>
+    <li><strong>Remarque :</strong><br>Les <code>table||=...</code> sur des tableaux très grands sont des opérations lentes car la mémoire est alloué dynamiquement et proportionnellement au besoins, pour des boucles préférer les autres fonctions si possibles.</li>
     </ul>
   </li>
 
@@ -304,7 +305,7 @@ Code frc : [[[{print(dll|msvcrt.dll|[[double;double]cos(0)]))}]]] -> affiche 1.0
 
 Code frc : [[[{print(dll|msvcrt.dll|[[bool;int]isalpha(65)])}]]] -> 65 est le code 'A' donc renvoie 1 vrai
 
-Code frc : [[[{dll|msvcrt.dll|[[double;char]printf("a[/n]")]}]]] -> affiche a
+Code frc : [[[{dll|msvcrt.dll|[[int;char]printf("a[/n]")]}]]] -> affiche a
 
   </code></pre>
   </li>
@@ -332,7 +333,7 @@ Code frc : [[[{print(execute(start msedge))}]]] -> affiche 1 après avoir démar
 {print("text(var_local|a|) text(var_local|b|)")}
 {table_local|c|.sea()}
 ]]]
-
+.
   IN COMMAND : 
 [[[{my_func()}]]] -> affiche 0.00 0.00 puis [[]] même si les arguments ne sont pas fournit. sinon le reste est équivalent, 
 
@@ -340,4 +341,17 @@ pour changer une valeur avec = on utilise toujours le nom :
 [[[{my_func(;;table_local|c|=[["hello"]])}]]] -> affiche 0.00 0.00 puis [["hello"]]
   </pre></li>
   <li>Sinon, côté déclaration, l'ajout d'un <code>;</code> non suivit d'un argument redonne l'obligation de fournir tout les arguments.</li>
+  <li>Exemple :<pre>
+  IN FILE :
+?func.my_other_func(var_local|t|;var_local|a|;) [[[
+{print(var_local|t|" and "var_local|a|)}
+]]]
+.
+  IN COMMAND :
+[[[{my_other_func(2)}]]] ->  Erreur : nombre d'arguments fournis (1) != fonction (2)
+
+[[[{my_other_func(2;8)}]]] -> 2.00 and 8.00
+
+  </pre></li>
+  <li>Les fonctions acceptent désormais dans <code>return()</code> les tableaux uniquement globaux et sans calcul, il faut faire les calculs de tableau avant l'instruction <code>return(table|name|)</code> de celui-ci. <strong>(mise à jour encore possible pour prendre en charge les calculs dans return().)</strong></li>
 </ul>
