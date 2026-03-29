@@ -155,7 +155,7 @@ Code frc : [[[{table|a|=[[3;56;9;67;8;56;77;0;56;[[56;9]];18]]}{table|a|=table|a
       </li>
     </ul>
     </li>
-    <li><strong>Remarque :</strong><br>Les <code>table||=...</code> sur des tableaux très grands sont des opérations lentes car la mémoire est alloué dynamiquement et proportionnellement au besoins, pour des boucles préférer les autres fonctions si possibles.</li>
+    <li><strong>Remarque :</strong><br>Les <code>table||=...</code> sur des tableaux très grands sont des opérations lentes car la mémoire est allouée dynamiquement et proportionnellement aux besoins. Pour des boucles, préférez les autres fonctions si possible.</li>
     </ul>
   </li>
 
