@@ -10,8 +10,9 @@
 </ul>
 <h2>charactères spécifique en texte " "</h2>
 <ul>
-<li><code>[/n]</code>,<code>[/0]</code>,<code>[/l0]</code>,<code>[/l1]</code>,<code>[/l2]</code>,<code>[/l3]</code>,<code>[/l4]</code>,<code>[/l5]</code>,<code>[/l6]</code> sont désormais disponibles partout est sécurisé.</li>
-<li>=<code>\n</code>,  <code>\0</code>,   <code> </code>,   <code>\"</code>,   <code>|</code>,   <code>[</code>,   <code>]</code>,   <code>(</code>,   <code>)</code> (correspondance).</li>
+<li><code>[/n]</code>,<code>[/t]</code>,<code>[/r]</code>,<code>[/a]</code>,<code>[/b]</code>,<code>[/0]</code>,<code>[/l0]</code>,<code>[/l1]</code>,<code>[/l2]</code>,<code>[/l3]</code>,<code>[/l4]</code>,<code>[/l5]</code>,<code>[/l6]</code> sont désormais disponibles partout est sécurisé.</li>
+<li>=<code>\n</code>, <code>\t</code>, <code>\r</code>, <code>\a</code>, <code>\b</code>, <code>\0</code>,   <code> </code>,   <code>\"</code>,   <code>|</code>,   <code>[</code>,   <code>]</code>,   <code>(</code>,   <code>)</code> (correspondance).</li>
+<li><code>[/xHH]</code> : <code>HH</code> correspond à un code de caractère hexadécimal, remplacer automatiquement par le caractère si la valeur est correct, sinon reste tel quel.</li>
 <li><code>prompt()</code> et <code>dll||[fonctionname(arg)]</code> : sortie et réponse (parsing inverse).</li>
 <li><code>speak()</code> et <code>print()</code> : sortie.</li>
 <li>toutes les fonction qui commence par text (ex: <code>text_eval("arg";op;"arg")</code> ou <code>text_letters("arg";index;index)</code> ...)</li>
