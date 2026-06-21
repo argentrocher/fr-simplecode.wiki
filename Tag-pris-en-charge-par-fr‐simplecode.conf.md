@@ -5,9 +5,9 @@
 
 <div>
 <h2>Liste :</h2>
-<ul>
-  <li><code>###sortie:tout###</code> ou <code>###sortie:all###</code> ou <code>###output:all###</code><br>affiche les variables mise à jours.</li>
-  <li><code>###sortie:classique###</code> ou <code>###sortie:normale###</code> ou <code>###output:normal###</code><br>n'affiche pas les variables mise à jours.</li>
+<ul style="padding-left: 20px;">
+  <li><code>###sortie:tout###</code> ou <code>###sortie:all###</code> ou <code>###output:all###</code><br>affiche les variables mise à jours.<br><strong>(cette option peut être modifiée sur les versions futurs)</strong></li>
+  <li><code>###sortie:classique###</code> ou <code>###sortie:normale###</code> ou <code>###output:normal###</code><br>n'affiche pas les variables mise à jours.<br><strong>(cette option peut être modifiée sur les versions futurs)</strong></li>
   <li><code>###sortie_affiche:pasdevirgule###</code> ou <code>###output_print:notcomma###</code><br>n'affiche pas les virgules des nombres dans les <code>print()</code>.</li>
   <li><code>###sortie_affiche:virgule###</code> ou <code>###output_print:comma###</code><br>affiche les virgules des nombres dans les <code>print()</code>.</li>
   <li><code>###sortie_affiche:[/n]###</code> ou <code>###output_print:[/n]###</code><br>active le retour chariot automatique à la fin des <code>print()</code>.</li>
@@ -33,5 +33,19 @@
   <li><code>###mode_virgule:oui###</code> ou <code>###mode_virgule:true###</code> ou <code>###comma_mode:true###</code><br>affiche les nombres en sortie avec une virgule avec le charactère <code>,</code>.</li>
   <li><code>###mode_virgule:non###</code> ou <code>###mode_virgule:false###</code> ou <code>###comma_mode:false###</code><br>affiche les nombres en sortie avec une virgule avec le charactère <code>.</code>.</li>
 </ul>
+
+<h2>Les lignes marqué d'un bloc "<strong>(cette option peut être modifiée sur les versions futurs)</strong>" signifie également qu'ils peuvent être complètement supprimés, les autres tags seront préservés.</h2>
+
+<h2>Sur les versions 0.4 et inférieur, il n'existe aucun moyen de récupérer la valeur des tags définit dans le système, sauf pour <code>##state_table_use_script_path##</code> qui renvoie 1 ou 0 dans l'instruction si vrai ou faux. Cette instruction sera modifier sur les versions futur et deviendra indisponible.</h2>
+
+<h2>Un tag spécial est possible sur 0.4 uniquement :</h2> 
+<ul>
+  <li>Cette option est globale, il ne faut pas l'utiliser dans un module</li>
+  <li><code>###global_bool:none###</code> (par défaut)</li>
+  <li><code>###global_bool:false###</code></li>
+  <li><code>###global_bool:true###</code></li>
+  <li><code>##state_global_bool##</code> renvoie <code>-1 = NONE</code> ou <code>0 = FALSE</code> ou <code>1 = TRUE</code>.</li>
+</ul>
+
 </div>
 
