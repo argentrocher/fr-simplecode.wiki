@@ -24,7 +24,14 @@
   <li><code>###debug_use_script:non###</code> ou <code>###debug_use_script:false###</code><br>désactive le debug de la fonction <code>use_script()</code>.<br><strong>(cette option peut être modifiée sur les versions futurs)</strong></li>
   <li><code>###analyse_argument_dll:oui###</code> ou <code>###dll_arg_analysis:true###</code><br>active le traitement de l'argument &lt;funcarg> de la fonction de la dll comme les <code>print()</code> sur <code>dll|&lt;name>|[&lt;[optionalattribut]>&lt;funcname>(&lt;funcarg>)]</code>.</li>
   <li><code>###analyse_argument_dll:non###</code> ou <code>###dll_arg_analysis:false###</code><br>désactive le traitement de l'argument &lt;funcarg> de la fonction de la dll comme la fonction <code>execute()</code> qui prend du texte brut sans quotte <code>"</code> sur <code>dll|&lt;name>|[&lt;[optionalattribut]>&lt;funcname>(&lt;funcarg>)]</code>.<br>(<code>execute()</code> peut potentiellement évolué sur les versions supérieurs)</li>
-
+  <li><code>###sortie_erreur:oui###</code> ou <code>###sortie_erreur:true###</code> ou <code>###output_error:true###</code><br>affiche les messages d'erreur sur le buffer <code>stderr</code>.</li>
+  <li><code>###sortie_erreur:non###</code> ou <code>###sortie_erreur:false###</code> ou <code>###output_error:false###</code><br>affiche les messages d'erreur sur le buffer <code>stdout</code>.</li>
+  <li><code>###stop_script_erreur:oui###</code> ou <code>###stop_script_erreur:true###</code> ou <code>###stop_script_error:true###</code><br>active l'arrêt du programme lorsqu'une exception à lieu.</li>
+  <li><code>###stop_script_erreur:non###</code> ou <code>###stop_script_erreur:false###</code> ou <code>###stop_script_error:false###</code><br>désactive l'arrêt du programme lorsqu'une exception à lieu.<br><strong>(si l'exception ne force pas l'arrêt)</strong></li>
+  <li><code>###mode_scientifique:oui###</code> ou <code>###mode_scientifique:true###</code> ou <code>###scientific_mode:true###</code><br>affiche les virgules si arrondi avec les fonctions de traitement des doubles (les puissances de 10 par exemple).</li>
+  <li><code>###mode_scientifique:non###</code> ou <code>###mode_scientifique:false###</code> ou <code>###scientific_mode:false###</code><br>n'affiche pas les virgules si arrondi avec les fonctions de traitement des doubles (les puissances de 10 par exemple).</li>
+  <li><code>###mode_virgule:oui###</code> ou <code>###mode_virgule:true###</code> ou <code>###comma_mode:true###</code><br>affiche les nombres en sortie avec une virgule avec le charactère <code>,</code>.</li>
+  <li><code>###mode_virgule:non###</code> ou <code>###mode_virgule:false###</code> ou <code>###comma_mode:false###</code><br>affiche les nombres en sortie avec une virgule avec le charactère <code>.</code>.</li>
 </ul>
 </div>
 
