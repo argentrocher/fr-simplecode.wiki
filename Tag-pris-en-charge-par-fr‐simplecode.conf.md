@@ -16,6 +16,15 @@
   <li><code>###fonction_num:non###</code> ou <code>###fonction_num:false###</code> ou <code>###function_num:false###</code><br>désactive les fonctions <code>num()</code> dans le code.</li>
   <li><code>###fonction_text:oui###</code> ou <code>###fonction_text:true###</code> ou <code>###function_text:true###</code><br>active les fonctions <code>text()</code> dans le code. (par défaut)</li>
   <li><code>###fonction_text:non###</code> ou <code>###fonction_text:false###</code> ou <code>###function_text:false###</code><br>désactive les fonctions <code>text()</code> dans le code.</li>
+  <li><code>###autorise/:oui###</code> ou <code>###autorise/:true###</code><br>active les / dans les strings comme objet ex: "//" devient "/" (agit aussi sur <code>num()</code> et <code>text()</code>).</li>
+  <li><code>###autorise/:non###</code> ou <code>###autorise/:false###</code><br>désactive les / dans les strings comme objet ex: "//" ne devient pas "/" (n'agit pas sur <code>num()</code> et <code>text()</code>).</li>
+  <li><code>###table_use_script_path:oui###</code> ou <code>###table_use_script_path:true###</code><br>active la création automatique d'une table à une valeur <code>table|frc_use_script_path|=[["&lt;path>"]]</code>, &lt;path> est le chemin du fichier sur la fonction <code>use_script()</code>.<br><strong>(cette option peut être modifiée sur les versions futurs)</strong></li>
+  <li><code>###table_use_script_path:non###</code> ou <code>###table_use_script_path:false###</code><br>désactive la création automatique d'une table à une valeur <code>table|frc_use_script_path|=[["&lt;path>"]]</code>, &lt;path> est le chemin du fichier sur la fonction <code>use_script()</code>.<br><strong>(cette option peut être modifiée sur les versions futurs)</strong></li>
+  <li><code>###debug_use_script:oui###</code> ou <code>###debug_use_script:true###</code><br>active le debug de la fonction <code>use_script()</code>.<br><strong>(cette option peut être modifiée sur les versions futurs)</strong></li>
+  <li><code>###debug_use_script:non###</code> ou <code>###debug_use_script:false###</code><br>désactive le debug de la fonction <code>use_script()</code>.<br><strong>(cette option peut être modifiée sur les versions futurs)</strong></li>
+  <li><code>###analyse_argument_dll:oui###</code> ou <code>###dll_arg_analysis:true###</code><br>active le traitement de l'argument &lt;funcarg> de la fonction de la dll comme les <code>print()</code> sur <code>dll|&lt;name>|[&lt;[optionalattribut]>&lt;funcname>(&lt;funcarg>)]</code>.</li>
+  <li><code>###analyse_argument_dll:non###</code> ou <code>###dll_arg_analysis:false###</code><br>désactive le traitement de l'argument &lt;funcarg> de la fonction de la dll comme la fonction <code>execute()</code> qui prend du texte brut sans quotte <code>"</code> sur <code>dll|&lt;name>|[&lt;[optionalattribut]>&lt;funcname>(&lt;funcarg>)]</code>.<br>(<code>execute()</code> peut potentiellement évolué sur les versions supérieurs)</li>
+
 </ul>
 </div>
 
