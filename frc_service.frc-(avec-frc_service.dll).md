@@ -36,25 +36,40 @@ utilisez <code>dll|frc_service.dll|[[;]()]</code></h2>
 <h2>Exemple :</h2>
 
 <ul>
+  <li>MessageBoxA:<pre>
+
+#MessageBoxA[[[
+{var_local|title|="title"}
+{var_local|object|="object"}
+{var_local|option|=1}
+{include(frc_utilitaire/service)(s)} $//importation de la lib//$
+{var_local|r|=s._dll_service("user32.dll";"MessageBoxA";"int";"int";0;"char";"text(var_local|object|)";"char";"text(var_local|title|)";"int";var_local|option|)}
+{print("result : "var_local|r|)}
+$//pour l'exemple//$
+{if||var_local|r|||?=||2||{print("annuler")}}
+{if||var_local|r|||?=||1||{print("ok")}}
+]]]
+  </pre></li>
+
   <li>snprintf :<pre>
 
-[[[
+#snprintf[[[
 {var_local|i|=12}
-{var_local|c|="MA CHAINE AVEC UN NOMBRE : %s !"}
+{var_local|c|="MA CHAINE AVEC UN NOMBRE : %d !"}
 {var_local|lenc|=text_len("var_local|c|")+20} $//longueur de la chaine c et du nombre i//$ 
-{include(frc_utilitaire/service)(s)}
+{include(frc_utilitaire/service)(s)} $//importation de la lib//$
 {var_local|r|="text(s._dll_service("msvcrt.dll";"malloc";"addr";"int";var_local|lenc|))"}
 {if?||text_eval("text(var_local|r|)";?=;"0000000000000000")||
   {print("malloc a échouer !")}
   {exit}
 }
 {print("text(var_local|r|)")} $//-> 00000000007AEB60 par exemple//$
-{var_local|o|="text(s._dll_service("msvcrt.dll";"_snprintf";"int";"addr";"text(var_local|r|)";"int";var_local|lenc|;"char";"text(var_local|c|)";"int";var_local|i|))"}
-{print("text(var_local|o|)")} $//-> longueur de la chaine//$
+{var_local|o|=s._dll_service("msvcrt.dll";"_snprintf";"int";"addr";"text(var_local|r|)";"int";var_local|lenc|;"char";"text(var_local|c|)";"int";var_local|i|)}
+{print(var_local|o|)} $//-> longueur de la chaine//$
 {var_local|resu|="text(s._dll_service("frc_service.dll";"null";"char";"addr";"text(var_local|r|)"))"}
 $//reponse de snprintf dans resu//$
 {s._dll_service("msvcrt.dll";"free";"void";"addr";"text(var_local|r|)")} $//libérer le tampon reponse//$
-{print("text(var_local|resu|)")}
+{print("text(var_local|resu|)")} $//-> affiche avec les valeurs c et i par défaut : 'MA CHAINE AVEC UN NOMBRE : 12 !'//$
 ]]]
   </pre></li>
 </ul> 
