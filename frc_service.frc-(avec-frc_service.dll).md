@@ -56,7 +56,7 @@ $//pour l'exemple//$
 #snprintf[[[
 {var_local|i|=12}
 {var_local|c|="MA CHAINE AVEC UN NOMBRE : %d !"}
-{var_local|lenc|=text_len("var_local|c|")+20} $//longueur de la chaine c et du nombre i//$ 
+{var_local|lenc|=text_len("text(var_local|c|)")+20} $//longueur de la chaine c et du nombre i//$ 
 {include(frc_utilitaire/service)(s)} $//importation de la lib//$
 {var_local|r|="text(s._dll_service("msvcrt.dll";"malloc";"addr";"int";var_local|lenc|))"}
 {if?||text_eval("text(var_local|r|)";?=;"0000000000000000")||
