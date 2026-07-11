@@ -356,3 +356,43 @@ pour changer une valeur avec = on utilise toujours le nom :
   </pre></li>
   <li>Les fonctions acceptent désormais dans <code>return()</code> les tableaux uniquement globaux et sans calcul, il faut faire les calculs de tableau avant l'instruction <code>return(table|name|)</code> de celui-ci. <strong>(mise à jour encore possible pour prendre en charge les calculs dans return().)</strong></li>
 </ul>
+
+<h2>Les messages d'exception système :</h2>
+
+<ul>
+  <li>Lors d'un crash de l'application, le bloc suivant apparait par défaut (pour désactiver, option <code>--noexception</code>) : <pre>
+<br>
+ErrCode: &lt;code>
+ErrValue: &lt;textcode>
+Env: &lt;env> (pid : &lt;pid>; tid : &lt;tid>)
+Instruction &lt;number> (pos : &lt;pos>; stack : &lt;stack>)
+>> &lt;instructionname>
+  </pre></li>
+
+  <li><code>&lt;code></code> correspond au code erreur de windows.</li>
+  <li><code>&lt;textcode></code> correspond au code erreur de windows sous forme de texte (si disponible).</li>
+  <li><code>&lt;env></code> correspond à l'environnement de l'application lors de l'exception (<code>global</code> pour script principal), il contient le nom des fonctions et du fichier (normalisé : le premier entre <code>""</code>) en train de lire lors de l'exception (un numéro int entre <code>{}</code> peut également être présent en fonction de l'état de la machine)*.</li>
+  <li><code>&lt;pid></code> l'indentifiant du process donc de cette application.</li>
+  <li><code>&lt;tid></code> l'indentifiant du thread qui a eut l'exception (utile si <code>threading()</code> par exemple).</li>
+  <li><code>&lt;number></code> nombre d'instruction depuis le debut (correspond à <code>block_executed()</code>).</li>
+  <li><code>&lt;pos></code> position int de l'instruction (relatif à la machine).</li>
+  <li><code>&lt;stack></code> position int du sous script qui contient l'instruction dans la pile (relatif à la machine).</li>
+  <li><code>&lt;instructionname></code>contenu de l'instruction qui a produit l'erreur.</li>
+  <li>* = attention, la structure de env peut changer entre les versions, elle n'est pas stable.</li>
+  <li>Ex (avec une dll qui fait une erreur division par 0 sur la fonction error) :<pre>
+Code frc : [[[{use_script(func_frc_0.4)[thread_error]}]]]
+.
+ #thread_error[[[{print(block_executed())}{threading([[[{print("err "block_executed())}{dll|error_dll|[[void;void]error()]}]]])}{sleep(1000)}{print("ok")}]]]
+.
+<br>
+2.00
+err 1.00
+<br>
+ErrCode: 0xC0000094
+ErrValue: EXCEPTION_INT_DIVIDE_BY_ZERO
+Env: [thread_error]+"func_frc_0.4.frc" (pid : 10836; tid : 4984)
+Instruction 2 (pos : 1; stack : 0)
+>> dll|error_dll|[[void;void]error()]
+
+  </pre></li> 
+</ul>
