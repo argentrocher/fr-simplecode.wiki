@@ -364,6 +364,7 @@ pour changer une valeur avec = on utilise toujours le nom :
 <br>
 ErrCode: &lt;code>
 ErrValue: &lt;textcode>
+File: &lt;path>
 Env: &lt;env> (pid : &lt;pid>; tid : &lt;tid>)
 Instruction &lt;number> (pos : &lt;pos>; stack : &lt;stack>)
 >> &lt;instructionname>
@@ -371,6 +372,7 @@ Instruction &lt;number> (pos : &lt;pos>; stack : &lt;stack>)
 
   <li><code>&lt;code></code> correspond au code erreur de windows.</li>
   <li><code>&lt;textcode></code> correspond au code erreur de windows sous forme de texte (si disponible).</li>
+  <li><code>&lt;path></code> correspond au fichier qui cause l'erreur de windows si ce n'est pas l'exécutable (si disponible).</li>
   <li><code>&lt;env></code> correspond à l'environnement de l'application lors de l'exception (<code>global</code> pour script principal), il contient le nom des fonctions et du fichier (normalisé : le premier entre <code>""</code>) en train de lire lors de l'exception (un numéro int entre <code>{}</code> peut également être présent en fonction de l'état de la machine)*.</li>
   <li><code>&lt;pid></code> l'indentifiant du process donc de cette application.</li>
   <li><code>&lt;tid></code> l'indentifiant du thread qui a eut l'exception (utile si <code>threading()</code> par exemple).</li>
@@ -378,7 +380,10 @@ Instruction &lt;number> (pos : &lt;pos>; stack : &lt;stack>)
   <li><code>&lt;pos></code> position int de l'instruction (relatif à la machine).</li>
   <li><code>&lt;stack></code> position int du sous script qui contient l'instruction dans la pile (relatif à la machine).</li>
   <li><code>&lt;instructionname></code>contenu de l'instruction qui a produit l'erreur.</li>
+  <br>
   <li>* = attention, la structure de env peut changer entre les versions, elle n'est pas stable.</li>
+  <li>Certaines erreurs peuvent ne pas être affiché sous certaines conditions, et il peut y avoir une erreur causé par la première, ce qui affichera ce message (les messages d'erreurs seront donc tronqué) : <code>Another exception occurred during the first exception</code></li>
+  <br>
   <li>Ex (avec une dll qui fait une erreur division par 0 sur la fonction error) :<pre>
 Code frc : [[[{use_script(func_frc_0.4)[thread_error]}]]]
 .
@@ -390,9 +395,25 @@ err 1.00
 <br>
 ErrCode: 0xC0000094
 ErrValue: EXCEPTION_INT_DIVIDE_BY_ZERO
+File: C:\Users\...\error_dll.dll
 Env: [thread_error]+"func_frc_0.4.frc" (pid : 10836; tid : 4984)
 Instruction 2 (pos : 1; stack : 0)
 >> dll|error_dll|[[void;void]error()]
 
   </pre></li> 
+  <li>Ex de double erreur :<pre>
+Code frc : [[[{???}]]] -> le code n'est pas renseigné car ce cas est peut probable et a tenté d'être corrigé
+.
+<br>
+ErrCode: 0x000006BA
+File: C:\windows\System32\KERNELBASE.dll
+Env: {0}"func_frc_0.4.frc"?test?env_v (pid : 8000; tid : 22352)
+Instruction 14 (pos : 4; stack : 2)
+<br>
+Another exception occurred during the first exception
+ErrCode: 0xC0000005
+ErrValue: EXCEPTION_ACCESS_VIOLATION
+File: C:\windows\System32\msvcrt.dll
+
+  </pre></li>
 </ul>
