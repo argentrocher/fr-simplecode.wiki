@@ -2,10 +2,11 @@
 
 <img width="180" height="180" alt="frc" src="https://github.com/user-attachments/assets/21ca6589-60b2-4518-92fc-54bec67e5ad4" />
 
-<h3>fr-simplecode est un langage de code informatique avec du hot-reloading* par fonction, fabriqué initialement pour servir d'interface à une calculatrice.<br>
-(première version en C et Python pour une interface tkinter sur le référentiel calculatrice-windows.exe : <a href="https://github.com/argentrocher/calculatrice-windows.exe">https://github.com/argentrocher/calculatrice-windows.exe</a> sous le nom de principal_calculatrice.exe)</h3>
+<h3>fr-simplecode est né d'un besoin : tourné comme interface pour une calculatrice*. Aujourd'hui, il évolue pour s'adapter à d'autres usages et devient un langage informatique plus complet, notamment avec du hot-reloading** par fonction et de nombreuses autres améliorations !</h3>
 
-<h3>* Le hot-reloading est une fonctionnalité utilisée dans le développement d'applications qui permet de mettre à jour le code d'une application pendant l'exécution et de voir immédiatement les modifications sur l'interface ou le comportement, sans avoir à relancer le programme depuis le début. Cela rend le processus de développement plus rapide et plus fluide et permet de debugger.<br>
+<h3>* La calculatrice en question est en Python, avec une interface tkinter, disponible sur le référentiel calculatrice-windows.exe : <a href="https://github.com/argentrocher/calculatrice-windows.exe">https://github.com/argentrocher/calculatrice-windows.exe</a> sous le nom de principal_calculatrice.exe</h3>
+
+<h3>** Le hot-reloading est une fonctionnalité utilisée dans le développement d'applications qui permet de mettre à jour le code d'une application pendant l'exécution et de voir immédiatement les modifications sur l'interface ou le comportement, sans avoir à relancer le programme depuis le début. Cela rend le processus de développement plus rapide et plus fluide et permet de debugger.<br>
 fr-simplecode ne fait du hot-reloading uniquement fonction par fonction, par contre les variables globales et tables globales (tableaux de données) sont mises à jours en temps réel. Cela permet également la conservation des ressources même lors de l'interruption/redémarrage du programme.</h3>
 
 <br>
