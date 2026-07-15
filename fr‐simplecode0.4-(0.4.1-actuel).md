@@ -324,6 +324,64 @@ Code frc : [[[{print(execute(start msedge))}]]] -> affiche 1 après avoir démar
   </pre></li>
 </ul>
 
+<h2>amélioration de threading(script) :</h2>
+
+<ul>
+  <li><code>threading(script)</code> avec <code>script</code> un script frc (pas trop long, appeler une fonction de préférence) peut désormais être utilisé avec <code>text()</code>, elle renvoie une adresse qui peut être utilisé dans les autres fonctions suivante (voir spécification technique pour plus de détail)</li>
+  <li>les fonctions si dessous sont toutes des fonctions sans retour (void), et doivent être écrit en instruction seule par block.</li>
+  <li><code>close_threading(arg)</code> avec <code>arg</code> vide ou de valeur numérique 0 ferme l'ensemble des threads (l'appelant aussi si un <code>threading()</code>).<br>
+  Avec valeur numérique non nul, le thread est fermé immédiatement (option déconseiller car cela force le thread à ce fermé même à un emplacement critique, a utiliser uniquement en toute fin de processus, et pas sur la console).<br>
+  Si c'est un contenu entre " ", cela doit être la valeur de sortie de <code>threading()</code>, le thread qui ce fermera sera donc uniquement celui en question.</li>
+  <li><code>lock_threading(arg)</code> avec <code>arg</code> vide bloque tout les threads y compris l'appelant si c'est un thread, jusqu'à l'appel de la fonction si dessous.<br>
+Si c'est un contenu entre " ", cela doit être la valeur de sortie de <code>threading()</code>, le thread en question sera donc en attente jusqu'à l'appel de la fonction si dessous.</li>
+  <li><code>unlock_threading(arg)</code> avec <code>arg</code> vide libère tout les threads en attente.<br>
+  Si c'est un contenu entre " ", cela doit être la valeur de sortie de <code>threading()</code>, le thread en question sera donc libérer et continuera sont exécution là où il c'est arrêté.</li>
+  <li>Exemple :<pre>
+Code frc : [[[{var_local|d|="text(threading([[[{repeat||20||{print("DDD")}}]]]))"}{var_local|e|="text(threading([[[{repeat||20||{print("EEE")}}]]]))"}{print("text(var_local|d|) et text(var_local|e|)")}{sleep(1)}{lock_threading("text(var_local|e|)")}{print("STOP E")}{sleep(200)}{print("START E")}{unlock_threading()}{sleep(100)}{print("CLOSE ALL")}{close_threading()}]]]
+.
+Affiche : 
+00000000000001D0 et 00000000000001B0
+DDD
+EEE
+DDD
+[...]
+EEE
+DDD
+EEE
+DDD
+STOP E
+DDD
+DDD
+[...]
+DDD
+DDD
+START E
+EEE
+EEE
+EEE
+EEE
+CLOSE ALL
+.
+! La sortie diffère en fonction du contexte d'exécution car les threads ne sont pas exécuté de manière identique par le processeur
+  </pre></li>
+  <li>spécification technique : le retour de <code>threading(script)</code> est un HANDLE non fermé d'une instance d'un thread Windows standard, se qui permet si l'on développe une dll d'augmenté la priorité du thread par exemple (ce n'est pas faisable sans module dédié ou à l'aide de <strong>frc_service.dll</strong>). Le HANDLE est fermé automatiquement à la fin (ne pas fermé par dll !).</li>
+  <li>Exemple avec <strong>service.frc</strong> :<pre>
+Code frc : [[[{include(frc_utilitaire/service.frc)(s)}{var_local|handle|="text(threading([[[{repeat||20||{print("DDD")}}]]]))"}{threading([[[{sleep(2)}{repeat||20||{print("n")}}]]])}{s._dll_service("kernel32.dll";"SetThreadPriority";"void";"addr";"text(var_local|handle|)";int;2)}]]]
+.
+Affiche : 
+DDD
+DDD
+[...]
+DDD
+DDD
+n
+n
+[...]
+n
+Car la priorité du thread qui affiche "DDD" est plus grande (! les résultats peuvent tout de même se mélanger, et il faut que le HANDLE soit encore valide quand on définit la priorité, donc que le thread soit encore ouvert) 
+  </pre></li>
+</ul>
+
 <h2>modification des appels fonctions plus souple :</h2>
 
 <ul>
