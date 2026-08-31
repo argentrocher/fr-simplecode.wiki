@@ -38,8 +38,9 @@
       </ul>
     </li>
     <li><code>result</code> de la fonction est valeur numérique de retour de MessageBox</li>
-    <li>Ex : <pre>
-[[[{print(box_error("title";"content";17))}]]]</pre></li>
+    <li>Ex : <pre>[[[{print(box_error("title";"content";17))}]]]</pre><img src="https://raw.githubusercontent.com/argentrocher/fr-simplecode/refs/heads/wiki/wiki_img1.PNG"><br>Affiche <code>1</code> si on clic sur OK, sinon <code>2</code>.<br><br>
+    <pre>[[[{print(box_error("title";"content";49))}]]]</pre><img src="https://raw.githubusercontent.com/argentrocher/fr-simplecode/refs/heads/wiki/wiki_img2.PNG"><br>Affiche <code>3</code> si on clic sur Abandonner, sinon <code>4</code> si Recommencer, sinon <code>5</code> sur Ignorer.
+    </li>
   </ul>
   <br>
   <li><code>speak(arg)</code> ou <code>parle(arg)</code> :</li>
