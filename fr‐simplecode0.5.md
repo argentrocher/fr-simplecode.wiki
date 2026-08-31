@@ -17,3 +17,35 @@
 |                     ou mathématique
 >> priorité basse
 </pre>
+
+<h1>Modification de fonction existantes :</h1>
+<ul>
+  <li><code>prompt(arg)</code> : un deuxième argument de valeurs numérique est possible,<br>si cette valeur n'est pas nul, la partie finale automatique <code>" :\n>> "</code> est désactivé. (*1, utilise 0.1)<br>Ex : <pre>prompt("hello : ";0.1)</pre></li>
+  <li><code>box_error(arg)</code> ou <code>boite_erreur(arg)</code> :</li>
+  <ul>
+    <li><code>arg</code> si unique : string qui contient le contenu de la fenêtre MessageBox.</li>
+    <li><code>arg1;arg2</code> :
+      <ul>
+        <li><code>arg1</code> : string qui contient le nom de la fenêtre MessageBox.</li>
+        <li><code>arg2</code> : string qui contient le contenu de la fenêtre MessageBox.</li>
+      </ul>
+    </li>
+    <li><code>arg1;arg2;arg3</code> :
+      <ul>
+        <li><code>arg1</code> : string qui contient le nom de la fenêtre MessageBox.</li>
+        <li><code>arg2</code> : string qui contient le contenu de la fenêtre MessageBox.</li>
+        <li><code>arg3</code> : valeur numérique qui spécifie le contenu de la fenêtre MessageBox. (Ex : MB_ICONERROR = 16)</li>
+      </ul>
+    </li>
+    <li><code>result</code> de la fonction est valeur numérique de retour de MessageBox</li>
+    <li>Ex : <pre>
+[[[{print(box_error("title";"content";17))}]]]</pre></li>
+  </ul>
+  <br>
+  <li><code>speak(arg)</code> ou <code>parle(arg)</code> :</li>
+</ul>
+
+<h1>info * :</h1>
+<ul>
+  <li>*1 : <strong>La valeur numérique pourra être réattribué pour d'autres actions.</strong></li>
+</ul>
