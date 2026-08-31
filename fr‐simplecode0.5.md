@@ -44,9 +44,20 @@
   </ul>
   <br>
   <li><code>speak(arg)</code> ou <code>parle(arg)</code> :</li>
+  <ul>
+    <li><code>arg</code> si unique : string qui contient le texte parlé avec voix par défaut.</li>
+    <li><code>arg1;arg2</code> :
+      <ul>
+        <li><code>arg1</code> : string qui contient le texte parlé.</li>
+        <li><code>arg2</code> : valeur numérique qui contient le code de la langue et le genre de la voix (male = négatif, femelle = positif).</li>
+        <li><code>arg2</code> doit être une des valeurs suivantes (*2)<br><img src="https://raw.githubusercontent.com/argentrocher/fr-simplecode/refs/heads/wiki/wiki_img3.PNG"></li>
+      </ul> 
+    </li>
+  </ul>
 </ul>
 
 <h1>info * :</h1>
 <ul>
   <li>*1 : <strong>La valeur numérique pourra être réattribué pour d'autres actions.</strong></li>
+  <li>*2 : <strong>D'autres valeurs numériques pourront être attribués pour d'autres actions.</strong></li>
 </ul>
