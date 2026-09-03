@@ -1,9 +1,8 @@
 <h1>fr-simplecode.conf ou les instructions dans le code  : <code>###&lt;arg>####</code> sont détaillés ici :</h1> 
 
-<h2>Les tags décrits ici s'applique à fr-simplecode0.4 et fr-simplecode0.3.</h2>
+<h2>Les tags décrits ici s'applique à fr-simplecode0.5 (voir spécification), fr-simplecode0.4 et fr-simplecode0.3.</h2>
 <h3>(les versions précédentes ne sont pas renseignés, seul les tags de print sont potentiellement valide)</h3>
 
-<div>
 <h2>Liste :</h2>
 <ul style="padding-left: 20px;">
   <li><code>###sortie:tout###</code> ou <code>###sortie:all###</code> ou <code>###output:all###</code><br>affiche les variables mise à jours.<br><strong>(cette option peut être modifiée sur les versions futurs)</strong></li>
@@ -36,16 +35,23 @@
 
 <h2>Les lignes marqué d'un bloc "<strong>(cette option peut être modifiée sur les versions futurs)</strong>" signifie également qu'ils peuvent être complètement supprimés, les autres tags seront préservés.</h2>
 
-<h2>Sur les versions 0.4 et inférieur, il n'existe aucun moyen de récupérer la valeur des tags définit dans le système, sauf pour <code>##state_table_use_script_path##</code> qui renvoie 1 ou 0 dans l'instruction si vrai ou faux. Cette instruction sera modifier sur les versions futur et deviendra indisponible.</h2>
+<h2>Sur les versions 0.4 et inférieur, il n'existe aucun moyen de récupérer la valeur des tags définit dans le système, sauf pour <code>##state_table_use_script_path##</code> qui renvoie 1 ou 0 dans l'instruction si vrai ou faux. Cette instruction sera modifier sur les versions futur et deviendra indisponible (indisponible sur fr-simplecode0.5).</h2>
 
-<h2>Un tag spécial est possible sur 0.4 uniquement :</h2> 
+<h2>Un tag spécial est possible sur 0.4 et supérieur :</h2> 
 <ul>
   <li>Cette option est globale, il ne faut pas l'utiliser dans un module</li>
   <li><code>###global_bool:none###</code> (par défaut)</li>
   <li><code>###global_bool:false###</code></li>
   <li><code>###global_bool:true###</code></li>
-  <li><code>##state_global_bool##</code> renvoie <code>-1 = NONE</code> ou <code>0 = FALSE</code> ou <code>1 = TRUE</code>.</li>
+  <li><code>##state_global_bool##</code> renvoie <code>-1 = NONE</code> ou <code>0 = FALSE</code> ou <code>1 = TRUE</code> <strong>(cette instruction est indisponible sur fr-simplecode0.5 et supérieur)</strong>.</li>
 </ul>
+<br>
+<h2>Spécification de fr-simplecode0.5 et supérieur :</h2>
 
-</div>
+> [!TIP] <h2>Les tag sont gérés par le fichier <code>frc_tag.h</code> disponible dans les codes sources pour plus d'information.</h2>
+
+<h2>Il est possible de définir des tags ou de modifier l'état de l'ensemble des tags systèmes en utilisant la fonction <code>system(...)</code> avec les requêtes <code>get:tag</code> et <code>set:tag</code>.<br>Pour plus d'inforamtion, voir le wiki de fr-simplecode0.5.</h2>
+
+
+
 
