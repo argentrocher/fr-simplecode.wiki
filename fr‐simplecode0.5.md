@@ -18,7 +18,7 @@
 >> priorité basse
 </pre>
 
-<h1>Modification de fonction existantes :</h1>
+<h1>Modification de fonctions existantes :</h1>
 <ul>
   <li><code>prompt(arg)</code> : un deuxième argument de valeurs numérique est possible,<br>si cette valeur n'est pas nul, la partie finale automatique <code>" :\n>> "</code> est désactivé. (*1, utilise 0.1)<br>Ex : <pre>prompt("hello : ";0.1)</pre></li>
   <li><code>box_error(arg)</code> ou <code>boite_erreur(arg)</code> :</li>
@@ -61,6 +61,59 @@
     <li><code>op</code> devient <code>arg</code> qui contient uniquement <code>op</code>, c'est à dire qu'il peut devenir une string entre " ".</li>
     <li>Exemple : <code>text_eval("abc";?=;"def")</code> ou <code>text_eval("abc";"?=";"def")</code> sont accèptés.</li>
     <li>Les opérateurs pris en charge restent les mêmes sur 0.5.</li>
+  </ul>
+</ul>
+
+
+<h1>Ajout de nouvelles fonctions :</h1>
+
+<h2><code>system(...)</code> :</h2>
+<div>
+<h3><code>system(...)</code> est une fonction qui permet l'accès au variables du système, de modifier certains etat, et permet de gérer les tags.<br>
+Il doit contenir un premier argument texte obligatoire appeler <strong>requête</strong>.<br>
+<strong>requête</strong> est une string avec un séparateur <code>:</code>.<br>
+La première partie est l'<strong>action</strong> et la deuxième partie et le <strong>paramètre</strong>.
+</h3>
+</div>
+<h3>action :</h3>
+<ul>
+  <li><code>get</code> : permet de récupérer une donnée.</li>
+  <li><code>set</code> : permet de définir une donnée.</li>
+  <li><code>...</code> : de nouvelles actions seront ajouté lors des mises à jours.</li>
+</ul>
+<h3>paramètre :</h3>
+<ul>
+  <li><code>tag</code> : donnée sur les objets <code>###&lt;tag>###</code>.</li>
+  <li><code>calc</code> : donnée sur les opérations.</li>
+  <li><code>stack</code> : donnée sur la position de la pile de script en cours d'exécution.</li>
+  <li><code>env</code> : donnée sur le script en cours d'exécution</li>
+  <li><code>...</code> : de nouveaux paramètres seront ajouté lors des mises à jours.</li>
+</ul>
+<div>
+<h3>En fonction de la requête, un nombre x d'argument peut être requit.<br>
+Actuellement, l'argument 2 appeler <strong>option</strong> est requit pour toutes les actions.</h3>
+</div>
+<h3>Listes de l'ensemble des instructions pris en charge par <code>system(...)</code> :</h3>
+<ul>
+  <li>Requête <code>get:tag</code> :</li>
+  <ul>
+    <li>Permet de récupérer la valeur (double) d'un tag dont la clé (nom) est la valeur de option.</li>
+    <li>return : <strong>(double)</strong>.</li>
+    <li>Ex: <pre>Code frc : [[[{print(system("get:tag";"sortie"))}]]]
+.
+Affiche : 1 ou 0 selon l'état de la variable, si ###sortie:classique### -> 0.00, si ###sortie:tout### -> 1</pre>Voir <code>frc_tag.h</code> pour plus de détail sur les valeurs systèmes de retour et le fonctionnement de tag.</li>
+  </ul>
+  <li>Requête <code>set:tag</code> :</li>
+  <ul>
+    <li>Permet de définir la valeur (double) d'un tag dont la clé (nom) est la valeur de option, et l'on définit son état avec un troisième argument.</li>
+    <li>return : <strong>(double)</strong> 0 si l'option n'existe pas (ou erreur), sinon 1.</li>
+    <li>Ex: <pre>Code frc : [[[{print(system("set:tag";"sortie";"tout"))}]]]
+.
+Affiche : 1 si il n'y a pas d'erreur dans la définition de l'état, sinon msg d'erreur et 0.
+.
+Code frc équivalent : [[[{###sortie:tout###}]]]
+.
+Attention: différence, en utilisant set:tag, si la valeur argument 3 n'existe pas, il n'y a pas de message d'erreur.</pre></li>
   </ul>
 </ul>
 
