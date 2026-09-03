@@ -50,12 +50,21 @@
       <ul>
         <li><code>arg1</code> : string qui contient le texte parlé.</li>
         <li><code>arg2</code> : valeur numérique qui contient le code de la langue et le genre de la voix (male = négatif, femelle = positif).</li>
-        <li><code>arg2</code> doit être une des valeurs suivantes (*2)<br><img src="https://raw.githubusercontent.com/argentrocher/fr-simplecode/refs/heads/wiki/wiki_img3.PNG"></li>
+        <li><code>arg2</code> doit être une des valeurs suivantes (*2) ou les valeur en int des codes hexadécimales (exemple 0x40c = 1036 donne français femelle).<br><br><img src="https://raw.githubusercontent.com/argentrocher/fr-simplecode/refs/heads/wiki/wiki_img3.PNG"></li>
       </ul> 
     </li>
   </ul>
+  <br>
+  <li><code>text_eval(arg)</code> :</li>
+  <ul>
+    <li>La signature <code>arg1;op;arg2</code> est adapté à la logique des autres fonctions, tout en restant compatible 0.4.</li>
+    <li><code>op</code> devient <code>arg</code> qui contient uniquement <code>op</code>, c'est à dire qu'il peut devenir une string entre " ".</li>
+    <li>Exemple : <code>text_eval("abc";?=;"def")</code> ou <code>text_eval("abc";"?=";"def")</code> sont accèptés.</li>
+    <li>Les opérateurs pris en charge restent les mêmes sur 0.5.</li>
+  </ul>
 </ul>
 
+<br>
 <h1>info * :</h1>
 <ul>
   <li>*1 : <strong>La valeur numérique pourra être réattribué pour d'autres actions.</strong></li>
