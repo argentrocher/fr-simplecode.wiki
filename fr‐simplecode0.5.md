@@ -101,7 +101,7 @@ Actuellement, l'argument 2 appeler <strong>option</strong> est requit pour toute
     <li>return : <strong>(double)</strong>.</li>
     <li>Ex: <pre>Code frc : [[[{print(system("get:tag";"sortie"))}]]]
 .
-Affiche : 1 ou 0 selon l'état de la variable, si ###sortie:classique### -> 0.00, si ###sortie:tout### -> 1</pre>Voir <code>frc_tag.h</code> pour plus de détail sur les valeurs systèmes de retour et le fonctionnement de tag.</li>
+Affiche : 1 ou 0 selon l'état de la variable, si ###sortie:classique### -> 0.00, si ###sortie:tout### -> 1</pre>INFO: les tags sont globaux entres les différents threads, ils ont donc un seul état pour tous.<br>Voir <code>frc_tag.h</code> pour plus de détail sur les valeurs systèmes de retour et le fonctionnement de tag.</li>
   </ul>
   <li>Requête <code>set:tag</code> :</li>
   <ul>
@@ -115,7 +115,105 @@ Code frc équivalent : [[[{###sortie:tout###}]]]
 .
 Attention: différence, en utilisant set:tag, si la valeur argument 3 n'existe pas, il n'y a pas de message d'erreur.</pre></li>
   </ul>
+  <li>Requête <code>get:calc</code> :</li>
+  <ul>
+    <li>Une seule option est prise en charge : <code>eval_is_not_number</code>.</li>
+    <li><code>eval_is_not_number</code> est vrai lorsque l'on passe une opération où une chaîne qui est invalide.<br>
+    Attention, elle ne revient pas à l'état faux durant l'exécution du programme, l'utilisateur doit la remettre à l'état faux si besoin.<br>
+    Cette variable est locale au thread, il y en à donc une par thread.</li>
+    <li>return : <strong>(double)</strong> 1 ou 0.</li>
+    <li>Ex : <pre>Code frc : [[[{print(system("get:calc";"eval_is_not_number"))}]]]
+.
+Affiche : 1 si vrai, sinon 0.</pre></li>
+  </ul>
+  <li>Requête <code>set:calc</code> :</li>
+  <ul>
+    <li>Une seule option est prise en charge : <code>eval_is_not_number</code>.</li>
+    <li>Un troisième argument texte <code>true</code> ou <code>false</code> est requit.</li>
+    <li>return : <strong>(double)</strong> 1 si ok ou 0 si le troisième argument est invalide ou erreur.</li>
+    <li>Ex : <pre>Code frc : [[[{print(system("set:calc";"eval_is_not_number";"true"))}]]]
+.
+Affiche : 1.
+.
+Utilisation :
+Code frc : [[[{var_local|a|=system("set:calc";"eval_is_not_number";"false")}{var_local|b|=34Z}{print(system("get:calc";"eval_is_not_number"))}]]]
+.
+Affiche : 1, si on retire le Z affiche 0.</pre></li>
+  </ul>
+  <li>Requête <code>get:stack</code> :</li>
+  <ul>
+    <li>return : <strong>(double)</strong>.</li>
+    <li>Option <code>pos</code> :</li>
+    <ul>
+      <li>Renvoie la position du pointeur d'instruction.</li>
+      <li>Ex : <pre>Code frc : [[[{print(system("get:stack";"pos"))}]]]
+.
+Affiche : 0 (car c'est le premier block {} du niveau).</pre></li>
+    </ul>
+    <li>Option <code>level</code>/<code>niveau</code> :</li>
+    <ul>
+      <li>Renvoie la position du niveau de profondeur de la pile d'instruction.</li>
+      <li>Ex : <pre>Code frc : [[[{print(system("get:stack";"level"))}]]]
+.
+Affiche : 0 (car c'est le premier niveau. Une fonction, un if, repeat ... fait augmenter le niveau si l'instruction est dedans).</pre></li>
+    </ul>
+  </ul>
+  <li>Requête <code>get:env</code> :</li>
+  <ul>
+    <li>Option <code>global</code>/<code>globale</code> :</li>
+    <ul>
+      <li>Renvoie une string qui contient le chemin du fichier le nom de la fonction/script selon le format interne (qui peut varier).</li>
+      <li>Depuis une console, sa valeur est <code>global</code>.</li>
+      <li>return : <strong>(string)</strong>.</li>
+      <li>Ex : <pre>Code frc : [[[{print("text(system("get:env";"global"))")}]]]
+.
+Affiche (exemple non représentatif depuis use_script(testsystem.frc)[test_system]) : [test_system]+"testsystem.frc"</pre></li>
+    </ul>
+    <li>Option <code>file</code>/<code>fichier</code> :</li>
+    <ul>
+      <li>Renvoie une string qui contient le chemin du fichier.</li>
+      <li>Depuis une console, sa valeur est <code>global</code>.</li>
+      <li>return : <strong>(string)</strong>.</li>
+      <li>Ex : <pre>Code frc : [[[{print("text(system("get:env";"file"))")}]]]
+.
+Affiche (exemple non représentatif depuis use_script(testsystem.frc)[test_system]) : testsystem.frc</pre></li>
+    </ul>
+    <li>Option <code>function</code>/<code>fonction</code> :</li>
+    <ul>
+      <li>Renvoie une string qui contient le nom de la fonction/du script.</li>
+      <li>Depuis une console, sa valeur est <code></code> (aussi si introuvable).</li>
+      <li>return : <strong>(string)</strong>.</li>
+      <li>Ex : <pre>Code frc : [[[{print("text(system("get:env";"function"))")}]]]
+.
+Affiche (exemple non représentatif depuis use_script(testsystem.frc)[test_system]) : test_system</pre></li>
+    </ul>
+    <li>Option <code>optional_deep_level</code>/<code>niveau_profondeur_optionnel</code> :</li>
+    <ul>
+      <li>Renvoie un double ou chaine vide qui contient la valeur d'un état interne, selon la récursivité de la ressource (non détaillée).</li>
+      <li>Depuis une console, sa valeur est <code></code> (aussi si introuvable).</li>
+      <li>return : <strong>(double)</strong> (0 est fournit si l'on utilise pas <code>text()</code>).</li>
+      <li>Ex : <pre>Code frc : [[[{print("text(system("get:env";"optional_deep_level"))")}]]]
+.
+Affiche (exemple non représentatif depuis use_script(testsystem.frc)[test_system]) : 
+.
+Affiche (exemple non représentatif depuis fonction) : 0.00 
+</pre></li>
+    </ul>
+  </ul>
 </ul>
+<h3>Exemple de <code>get:env</code> globale : </h3><label><pre>Code frc : [[[{print("text(system("get:env";"global")) ; text(system("get:env";"file")) ; text(system("get:env";"function")) ; text(system("get:env";"optional_deep_level"))")}]]]
+.
+Affiche : global ; global ;  ;
+.
+Même script : 
+Code frc : [[[{use_script(testcode)[test_system]}]]]
+.
+Affiche : [test_system]+"testcode.frc" ; testcode.frc ; test_system ;
+.
+Même script : 
+Code frc : [[[{include(testcode.frc)(t)}{t.test_system()}]]]
+.
+Affiche : {0}"testcode.frc"?test_system ; testcode.frc ; test_system ; 0.00</pre></label>
 
 <br>
 <h1>info * :</h1>
