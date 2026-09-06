@@ -20,6 +20,8 @@
 
 <h1>Modification de fonctions existantes :</h1>
 <ul>
+  <li><code>random[arg1;arg2]</code> est définitivement supprimé, utilisé <code>random(arg1;arg2)</code>.</li>
+  <br>
   <li><code>prompt(arg)</code> : un deuxième argument de valeurs numérique est possible,<br>si cette valeur n'est pas nul, la partie finale automatique <code>" :\n>> "</code> est désactivé. (*1, utilise 0.1)<br>Ex : <pre>prompt("hello : ";0.1)</pre></li>
   <li><code>box_error(arg)</code> ou <code>boite_erreur(arg)</code> :</li>
   <ul>
@@ -246,6 +248,14 @@ Même script :
 Code frc : [[[{include(testcode.frc)(t)}{t.test_system()}]]]
 .
 Affiche : {0}"testcode.frc"?test_system ; testcode.frc ; test_system ; 0.00</pre></label>
+
+<br>
+<h1>Ajout de nouveaux blocks d'instruction de script :</h1>
+<ul>
+  <li><code>try</code>/<code>essai</code> et <code>except</code>/<code>exception</code> pour la gestion d'exception de l'app et de Windows.</li>
+  <br>
+  <li><code>elif</code>/<code>else_if</code>/<code>sinon_si</code> s'ajoute à <code>if</code>/<code>si</code> et <code>else</code>/<code>sinon</code> déjà pris en charge.</li>
+</ul>
 
 <br>
 <h1>info * :</h1>
