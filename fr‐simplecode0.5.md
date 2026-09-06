@@ -62,6 +62,13 @@
     <li>Exemple : <code>text_eval("abc";?=;"def")</code> ou <code>text_eval("abc";"?=";"def")</code> sont accèptés.</li>
     <li>Les opérateurs pris en charge restent les mêmes sur 0.5.</li>
   </ul>
+  <br>
+  <li><code>use_script(path)[scriptname] :</code></li>
+  <ul>
+    <li>Les versions précédentes autorise <code>use_script(path;intput)[scriptname]</code>, depuis la dernière version, l'entrée <code>input</code> est obsolète, il faut utiliser <code>set_input(arg)</code>.</li>
+    <li>La sortie <code>[input]</code> et sa définition sont toujours pris en charge, mais il est préférable d'utiliser les fonctions pour les arguments, use_script est réserver comme point d'entré du programme ou utilisation sans argument.</li>
+    <li>Nouveau : <code>use_script(path)[scriptname]</code>, <code>path</code> peut être vide <code></code>, il prendra donc par défaut la source du fichier actuel.</li>
+  </ul>
 </ul>
 
 
