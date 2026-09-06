@@ -86,7 +86,8 @@ La première partie est l'<strong>action</strong> et la deuxième partie et le <
   <li><code>tag</code> : donnée sur les objets <code>###&lt;tag>###</code>.</li>
   <li><code>calc</code> : donnée sur les opérations.</li>
   <li><code>stack</code> : donnée sur la position de la pile de script en cours d'exécution.</li>
-  <li><code>env</code> : donnée sur le script en cours d'exécution</li>
+  <li><code>env</code> : donnée sur le script en cours d'exécution.</li>
+  <li><code>exit</code> : donnée sur la fin du programme.</li>
   <li><code>...</code> : de nouveaux paramètres seront ajouté lors des mises à jours.</li>
 </ul>
 <div>
@@ -139,6 +140,30 @@ Utilisation :
 Code frc : [[[{var_local|a|=system("set:calc";"eval_is_not_number";"false")}{var_local|b|=34Z}{print(system("get:calc";"eval_is_not_number"))}]]]
 .
 Affiche : 1, si on retire le Z affiche 0.</pre></li>
+  </ul>
+  <li>Requête <code>get:exit</code> :</li>
+  <ul>
+    <li>Option <code>code</code> :</li>
+    <ul>
+      <li>Renvoie la valeur du tampon de retour à la fin de l'exécution.</li>
+      <li>Attention, la valeur n'est pas appliquer en return final, si l'appel provient du mode script par console (ou serveur).</li>
+      <li>return : <strong>(double)</strong>.</li>
+      <li>Ex : <pre>Code frc : [[[{print(system("get:exit";"code"))}]]]
+.
+Affiche : 0 si pas encore de set:exit ou la valeur définit.</pre></li>
+    </ul>
+  </ul>
+  <li>Requête <code>set:exit</code> :</li>
+  <ul>
+    <li>Option <code>code</code> :</li>
+    <ul>
+      <li>Un troisième argument numérique est requit pour définir la valeur du code de sortie (convertit int).</li>
+      <li>Renvoie une valeur non nulle si le retour sera effectué avec la valeur (Attention, cela peut être autre que 1).</li>
+      <li>return : <strong>(double)</strong>.</li>
+      <li>Ex : <pre>Code frc : [[[{print(system("set:exit";"code";100))}]]]
+.
+Affiche : 0 si en console sinon valeur non nulle.</pre></li>
+    </ul>
   </ul>
   <li>Requête <code>get:stack</code> :</li>
   <ul>
