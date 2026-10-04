@@ -94,6 +94,10 @@ La première partie est l'<strong>action</strong> et la deuxième partie et le <
 <ul>
   <li><code>tag</code> : donnée sur les objets <code>###&lt;tag>###</code>.</li>
   <li><code>calc</code> : donnée sur les opérations.</li>
+  <li><code>date</code> : formate une string date.</li>
+  <li><code>date_delay</code> : formate une string date.</li>
+  <li><code>json</code> : formate une string json (lecture de clé).</li>
+  <li><code>language</code> : renvoie la langue en cour d'utilisation.</li>
   <li><code>stack</code> : donnée sur la position de la pile de script en cours d'exécution.</li>
   <li><code>env</code> : donnée sur le script en cours d'exécution.</li>
   <li><code>exit</code> : donnée sur la fin du programme.</li>
@@ -149,6 +153,51 @@ Utilisation :
 Code frc : [[[{var_local|a|=system("set:calc";"eval_is_not_number";"false")}{var_local|b|=34Z}{print(system("get:calc";"eval_is_not_number"))}]]]
 .
 Affiche : 1, si on retire le Z affiche 0.</pre></li>
+  </ul>
+  <li>Requête <code>get:language</code> :</li>
+  <ul>
+    <li>Aucun paramètre.</li>
+    <li>return : <strong>(double)</strong>.</li>
+    <li><code>--fr</code> renvoie 1.</li>
+    <li><code>--en</code> renvoie 0.</li>
+  </ul><br>
+  <li>Requête <code>get:date</code> :</li>
+  <ul>
+    <li>Option est le contenu d'une chaîne avec une date.</li>
+    <ul>
+      <li>Pris en charge : année, mois, jour, heure, minute, seconde</li>
+    </ul>
+    <li>Troisième argument est la chaîne de filtre.</li>
+    <ul>
+      <li>Caractère <code> </code> : filtre tout les espaces dans l'option jusqu'à un caractère différent.</li>
+      <li>Caractère <code>-</code> : remplace n'importe quel caractère *1.</li>
+      <li>Caractère <code>_</code> : filtre tout les caractères non numérique si le caractère est textuel, sinon filtre tout les caractères numérique sauf si le caractère de source est vraiment <code>_</code> et il sera simplement lu *1.</li>
+      <li>Langue fr :</li>
+      <ul>
+        <li>Caractère <code>A</code> : un caractère de l'année.</li>
+        <li>Caractère <code>J</code> : un caractère du jour.</li>
+      </ul>
+      <li>Langue en :</li>
+      <ul>
+        <li>Caractère <code>Y</code> : un caractère de l'année.</li>
+        <li>Caractère <code>D</code> : un caractère du jour.</li>
+      </ul>
+      <li>Caractère <code>M</code> : un caractère du mois.</li>
+      <li>Caractère <code>h</code> : un caractère de l'heure.</li>
+      <li>Caractère <code>m</code> : un caractère de la minute.</li>
+      <li>Caractère <code>s</code> : un caractère de la seconde.</li>
+      <li>Autres caractères : la source doit avoir ce même caractère à cette position.</li>
+    </ul>
+    <li>return : <strong>(double)</strong>.</li>
+    <li>Ex :<pre>(language = fr)
+Code frc : [[[{print(system("get:date";"2000/01/02 12:13:14";"AAAA/MM/JJ hh:mm:ss"))}]]]
+.
+Affiche : 20000102121314.00
+.
+Code frc : [[[{print(system("get:date";"2000/01/02 12:13:14";" AAAA-MM-JJ hh-mm-ss "))}]]]
+.
+Affiche aussi : 20000102121314.00
+</pre></li>
   </ul>
   <li>Requête <code>get:exit</code> :</li>
   <ul>
